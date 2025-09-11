@@ -3,6 +3,8 @@ _to be elaborated on_
 
 # Deployed tables
 
+---
+
 ### administrators
 | Field         | Type        | Constraints                  | Default          |
 | :------------ | :---------- | :--------------------------- | :--------------- |
