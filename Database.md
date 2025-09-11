@@ -3,7 +3,7 @@ _to be elaborated on_
 
 # Tables
 
-## administrators
+### administrators
 | Field     | Type        | Constraints     | Default |
 | :-------- | :---------- | :-------------- | :-----: |
 | uuid      | UUID        | PRIMARY KEY     | random UUID |
