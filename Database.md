@@ -3,8 +3,6 @@ _to be elaborated on_
 
 # Deployed tables
 
----
-
 ### administrators
 | Field         | Type        | Constraints                  | Default          |
 | :------------ | :---------- | :--------------------------- | :--------------- |
@@ -18,7 +16,6 @@ _to be elaborated on_
 | last_active   | TIMESTAMP   | -                            | -                |
 | disabled      | BOOLEAN     | -                            | FALSE            |
 
----
 
 ### clients
 | Field         | Type        | Constraints                  | Default          |
