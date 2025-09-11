@@ -1,7 +1,7 @@
 This project uses expanded Apache Guacamole's PostgreSQL Database.
 _to be elaborated on_
 
-# Tables
+# Deployed tables
 
 ### administrators
 | Field         | Type        | Constraints                  | Default          |
