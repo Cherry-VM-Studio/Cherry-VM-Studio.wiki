@@ -126,7 +126,7 @@ _This table contains saved machine snapshots. These snapshots can be later used 
 
 
 
-### shared_machine_snapshots
+### machine_snapshots_shares
 _This table links saved machine snapshots to the administrators they are shared with._
 | Field         | Type | Constraints                                | Default |
 | :------------ | :--- | :----------------------------------------- | :------ |
