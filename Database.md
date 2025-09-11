@@ -3,10 +3,7 @@ _to be elaborated on_
 
 # Tables
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Field | Type | Constraints | Default
+| Field | Type | Constraints | Default
 -- | -- | -- | --
 uuid | UUID | PRIMARY KEY | RANDOM UUID
 username | VARCHAR(24) | UNIQUE NOT NULL | -
@@ -17,7 +14,3 @@ email | VARCHAR(255) | UNIQUE | -
 creation_date | DATE | NOT NULL | CURRENT DATE
 last_active | TIMESTAMP | - | -
 disabled | BOOLEAN | - | FALSE
-
-</body></html><!--EndFragment-->
-</body>
-</html>
