@@ -1,6 +1,6 @@
 Cherry API is a core component of the CVMS Stack, serving as an intermediate layer that bridges the frontend with low-level backend solutions. It provides the web application with HTML and WebSocket endpoints, enabling secure and streamlined data transfer.
 
-### Table of Contents
+## Table of Contents
 - [Technologies used](#Technologies)
 - [Structure](#Structure)
 - [Documentation](#Documentation)
