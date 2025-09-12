@@ -64,8 +64,6 @@ _This module is responsible for retrieving and managing user data._
 
 </summary>
 
----
-
 #### `AccountTypes`
 
 **Type:**  `Literal`
@@ -371,6 +369,8 @@ Represents filter parameters for querying users.
 - `group: UUID | None` – Filter by group ID.  
 - `role: UUID | None` – Filter by role ID.
 
+---
+
 </details>
 
 </summary>
@@ -381,8 +381,6 @@ Represents filter parameters for querying users.
 ### Functions
 
 </summary>
-
----
 
 #### `is_admin`
 
@@ -988,8 +986,6 @@ _This module is responsible for providing authentication to the application. It 
 
 </summary>
 
----
-
 #### `Token`
 
 **Type:**  `Type Alias / Dependency`
@@ -1026,9 +1022,9 @@ Represents a pair of JWT tokens (access and refresh) issued for a user.
 - `access_token: Token` [<sub>(ref)&nbsp;</sub>](#token) – The access token string.  
 - `refresh_token: Token` [<sub>(ref)&nbsp;</sub>](#token) – The refresh token string.
 
-</details>
-
 ---
+
+</details>
 
 <details open>
 <summary>
@@ -1036,8 +1032,6 @@ Represents a pair of JWT tokens (access and refresh) issued for a user.
 ### Functions
 
 </summary>
-
----
 
 #### `validate_user_token`
 
@@ -1255,8 +1249,6 @@ Determines whether a JWT payload is a refresh token.
 ### Dependency Annotations
 
 </summary>
-
----
 
 #### `DependsOnAdministrativeAuthentication`
 
