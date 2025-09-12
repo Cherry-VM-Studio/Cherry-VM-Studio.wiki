@@ -26,21 +26,21 @@ These top-level modules reference lower-level modules as presented in the graphi
 > **Exception:** It is permitted to import class models from the same or higher-level modules in the hierarchy.
 
 ### Creating new modules
-Each module is required to:
+**Each module is required to:**
 1. Include the `__init__.py` file.
 2. Export all submodules by default.
 3. Follow the naming conventions for the included files:
    - `models.py` – contains all module-specific data models
 4. Be placed in the `/api/application/` directory within the `/API` project.
 
-Notes:
+**Notes:**
 - Modules can include submodules to improve code organization.
 - It is recommended that the `__init__.py` file contains only exports, for example:
-   ```py
-   from .constants import *
-   from .functions import *
-   from .models import *
-   ```
+```py
+from .constants import *
+from .functions import *
+from .models import *
+```
 ### Using modules
 It is recommended to avoid importing entire modules to prevent circular import issues.<br/>
 - ❌ `from application.users import *`<br/>
