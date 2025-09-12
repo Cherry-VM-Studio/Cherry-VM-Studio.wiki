@@ -373,11 +373,18 @@ Represents filter parameters for querying users.
 
 </details>
 
+</summary>
+
+<details open>
+<summary>
+
+### Functions
+
+</summary>
+
 ---
 
 #### `is_admin`
-
-**Type:**  `Function`
 
 **Description:**  
 Checks whether a given user has an administrator account type.
@@ -392,8 +399,6 @@ Checks whether a given user has an administrator account type.
 
 #### `is_client`
 
-**Type:**  `Function`
-
 **Description:**  
 Checks whether a given user has a client account type.
 
@@ -406,8 +411,6 @@ Checks whether a given user has a client account type.
 ---
 
 #### `has_permissions`
-
-**Type:**  `Function`
 
 **Description:**  
 Determines whether a user has all permissions specified by a given mask.  
@@ -424,8 +427,6 @@ It is recommended to use the [verify_permissions](#verify_permissions) function 
 ---
 
 #### `verify_permissions`
-
-**Type:**  `Function`
 
 **Description:**  
 Validates that a user has the required permissions.  
@@ -444,8 +445,6 @@ Raises an exception if not.
 ---
 
 #### `verify_can_manage_user`
-
-**Type:**  `Function`
 
 **Description:**  
 Checks whether the current user has permission to manage another user.  
@@ -466,8 +465,6 @@ Managing other users requires elevated permissions depending on the target’s a
 
 #### `verify_can_change_password`
 
-**Type:**  `Function`
-
 **Description:**  
 Checks whether the current user has permission to change another user’s password.  
 A user can always change their own password.  
@@ -487,8 +484,6 @@ Changing other users’ passwords requires elevated permissions depending on the
 
 #### `verify_permission_integrity`
 
-**Type:**  `Function`
-
 **Description:**  
 Ensures that the combined permissions of all assigned roles add up to the full permission set.  
 This is used to verify the integrity of assigned roles against the system’s maximum possible permissions.
@@ -503,8 +498,6 @@ This is used to verify the integrity of assigned roles against the system’s ma
 
 #### `get_parent_table`
 
-**Type:**  `Function`
-
 **Description:**
 Returns the database table name (`administrators` or `clients`) corresponding to the given user’s account type.
 
@@ -518,8 +511,6 @@ Returns the database table name (`administrators` or `clients`) corresponding to
 
 #### `get_administrators`
 
-**Type:**  `Function`
-
 **Description:**  
 Fetches all administrators from the database, attaching their associated roles and computing permissions.
 
@@ -529,8 +520,6 @@ Fetches all administrators from the database, attaching their associated roles a
 ---
 
 #### `get_clients`
-
-**Type:**  `Function`
 
 **Description:**  
 Fetches all clients from the database, attaching their associated groups.
@@ -542,8 +531,6 @@ Fetches all clients from the database, attaching their associated groups.
 
 #### `get_all_users`
 
-**Type:**  `Function`
-
 **Description:**  
 Fetches all users (administrators and clients) from the database.
 
@@ -553,8 +540,6 @@ Fetches all users (administrators and clients) from the database.
 ---
 
 #### `get_administrator_by_field`
-
-**Type:**  `Function`
 
 **Description:**  
 Retrieves an administrator from the database by a specific field and attaches their roles and permissions.
@@ -570,8 +555,6 @@ Retrieves an administrator from the database by a specific field and attaches th
 
 #### `get_client_by_field`
 
-**Type:**  `Function`
-
 **Description:**  
 Retrieves a client from the database by a specific field and attaches their groups.
 
@@ -585,8 +568,6 @@ Retrieves a client from the database by a specific field and attaches their grou
 ---
 
 #### `get_user_by_field`
-
-**Type:**  `Function`
 
 **Description:**  
 Retrieves any user (administrator or client) by a specific field.
@@ -602,8 +583,6 @@ Retrieves any user (administrator or client) by a specific field.
 
 #### `get_user_by_username`
 
-**Type:**  `Function`
-
 **Description:**  
 Retrieves a user by their username.
 
@@ -616,8 +595,6 @@ Retrieves a user by their username.
 ---
 
 #### `get_user_by_email`
-
-**Type:**  `Function`
 
 **Description:**  
 Retrieves a user by their email.
@@ -632,8 +609,6 @@ Retrieves a user by their email.
 
 #### `get_user_by_uuid`
 
-**Type:**  `Function`
-
 **Description:**  
 Retrieves a user by their UUID.
 
@@ -647,8 +622,6 @@ Retrieves a user by their UUID.
 
 #### `get_filtered_users`
 
-**Type:**  `Function`
-
 **Description:**  
 Fetches users (administrators and/or clients) filtered by role, group, or account type.
 
@@ -661,8 +634,6 @@ Fetches users (administrators and/or clients) filtered by role, group, or accoun
 ---
 
 #### `delete_user_by_uuid`
-
-**Type:**  `Function`
 
 **Description:**  
 Deletes a user (administrator or client) by UUID.  
@@ -681,8 +652,6 @@ Ensures administrator role integrity is preserved before committing.
 
 #### `create_user`
 
-**Type:**  `Function`
-
 **Description:**  
 Creates a new user (administrator or client), inserting them into the database with hashed password and assigned roles/groups.
 
@@ -695,8 +664,6 @@ Creates a new user (administrator or client), inserting them into the database w
 ---
 
 #### `modify_user`
-
-**Type:**  `Function`
 
 **Description:**  
 Modifies an existing user’s data (username, email, name, surname, roles, or groups).  
@@ -714,8 +681,6 @@ Ensures proper updates for administrators and clients.
 
 #### `change_user_password`
 
-**Type:**  `Function`
-
 **Description:**  
 Changes the password of a user, ensuring it meets complexity requirements.
 
@@ -732,8 +697,6 @@ Changes the password of a user, ensuring it meets complexity requirements.
 ---
 
 #### `update_user_last_active`
-
-**Type:**  `Function`
 
 **Description:**  
 Updates the `last_active` timestamp of a user to the current time.
@@ -1007,7 +970,7 @@ Updates a user’s assigned roles, adding new roles and removing old ones as nec
 - `new_roles: set[UUID] | list[UUID]` – Desired roles of the user.  
 
 ---
-
+</details>
 </details>
 <details open>
 <summary>
@@ -1015,6 +978,13 @@ Updates a user’s assigned roles, adding new roles and removing old ones as nec
 ## Authentication Module
 
 _This module is responsible for providing authentication to the application. It exports various functions for verifying and hashing credentials, as well as validating and generating access tokens._
+
+</summary>
+
+<details open>
+<summary>
+
+### Models
 
 </summary>
 
@@ -1056,11 +1026,20 @@ Represents a pair of JWT tokens (access and refresh) issued for a user.
 - `access_token: Token` [<sub>(ref)&nbsp;</sub>](#token) – The access token string.  
 - `refresh_token: Token` [<sub>(ref)&nbsp;</sub>](#token) – The refresh token string.
 
+</details>
+
+---
+
+<details open>
+<summary>
+
+### Functions
+
+</summary>
+
 ---
 
 #### `validate_user_token`
-
-**Type:**  `Function`
 
 **Description:**  
 Validates a user token to ensure it matches the expected type and is not expired.
@@ -1080,8 +1059,6 @@ Validates a user token to ensure it matches the expected type and is not expired
 
 #### `authenticate_user`
 
-**Type:**  `Function`
-
 **Description:**  
 Authenticates a user by verifying their username and password.
 
@@ -1096,8 +1073,6 @@ Authenticates a user by verifying their username and password.
 ---
 
 #### `get_authenticated_user`
-
-**Type:**  `Function`
 
 **Description:**  
 Retrieves the authenticated user from an access token.
@@ -1115,8 +1090,6 @@ Retrieves the authenticated user from an access token.
 ---
 
 #### `get_authenticated_administrator`
-
-**Type:**  `Function`
 
 **Description:**  
 Retrieves the authenticated administrator from an access token and ensures the user has administrative privileges.
@@ -1136,8 +1109,6 @@ Retrieves the authenticated administrator from an access token and ensures the u
 
 #### `get_user_from_refresh_token`
 
-**Type:**  `Function`
-
 **Description:**  
 Retrieves the authenticated user from a refresh token.
 
@@ -1155,8 +1126,6 @@ Retrieves the authenticated user from a refresh token.
 
 #### `verify_password`
 
-**Type:**  `Function`
-
 **Description:**  
 Verifies whether a plain-text password matches a hashed password.
 
@@ -1171,8 +1140,6 @@ Verifies whether a plain-text password matches a hashed password.
 
 #### `hash_password`
 
-**Type:**  `Function`
-
 **Description:**  
 Hashes a plain-text password using the configured password hashing context.
 
@@ -1185,8 +1152,6 @@ Hashes a plain-text password using the configured password hashing context.
 ---
 
 #### `create_token`
-
-**Type:**  `Function`
 
 **Description:**  
 Creates a JWT token of the specified type with the given payload and expiration time.
@@ -1203,8 +1168,6 @@ Creates a JWT token of the specified type with the given payload and expiration 
 
 #### `create_access_token`
 
-**Type:**  `Function`
-
 **Description:**  
 Creates an access token with the given payload and expiration time.
 
@@ -1218,8 +1181,6 @@ Creates an access token with the given payload and expiration time.
 ---
 
 #### `create_refresh_token`
-
-**Type:**  `Function`
 
 **Description:**  
 Creates a refresh token with the given payload and expiration time.
@@ -1235,8 +1196,6 @@ Creates a refresh token with the given payload and expiration time.
 
 #### `get_user_tokens`
 
-**Type:**  `Function`
-
 **Description:**  
 Generates both access and refresh tokens for a given user.
 
@@ -1249,8 +1208,6 @@ Generates both access and refresh tokens for a given user.
 ---
 
 #### `is_token_of_type`
-
-**Type:**  `Function`
 
 **Description:**  
 Checks whether a JWT payload corresponds to a specific token type.
@@ -1266,8 +1223,6 @@ Checks whether a JWT payload corresponds to a specific token type.
 
 #### `is_access_token`
 
-**Type:**  `Function`
-
 **Description:**  
 Determines whether a JWT payload is an access token.
 
@@ -1281,8 +1236,6 @@ Determines whether a JWT payload is an access token.
 
 #### `is_refresh_token`
 
-**Type:**  `Function`
-
 **Description:**  
 Determines whether a JWT payload is a refresh token.
 
@@ -1291,6 +1244,17 @@ Determines whether a JWT payload is a refresh token.
 
 **Returns:**  
 - `bool` – `True` if the payload is a refresh token, otherwise `False`.
+
+---
+
+</details>
+
+<details open>
+<summary>
+
+### Dependency Annotations
+
+</summary>
 
 ---
 
@@ -1338,7 +1302,8 @@ Dependency annotation for FastAPI routes that require a valid refresh token.
 - `CredentialsException` – If token validation fails. 
 
 ---
+
 </details>
 
-
+</details>
 
