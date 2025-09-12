@@ -8,7 +8,7 @@ The below wiki page includes:
 # Technologies
 The API is built upon the FastAPI Python Library. Its other main dependencies include, but are not limited to:
 - Libvirt Virtualization API - enabling direct interaction with virtual machines.
-- Psycopg - responsible for connecting with the [CVMS' PostgreSQL Database](https://github.com/Krzysztoff27/Cherry-VM-Studio/wiki/PostgreSQL-Database)
+- Psycopg - responsible for connecting with the [CVMS' PostgreSQL Database](PostgreSQL-Database)
 
 # Structure
 
