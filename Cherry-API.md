@@ -47,15 +47,14 @@ It is recommended to avoid importing entire modules to prevent circular import i
 # Documentation
 
 ## Authentication Module
-`application.authentication`
-This module is responsible for providing authentication to the application.
+_This module is responsible for providing authentication to the application. It exports various functions for verifying and hashing credentials, as well as validating and generating access tokens._
 
 ### `validate_user_token`
 
-**Type:**  
-`Function`
+**Type:**  `Function`
 
 **Description:**  
+
 Validates a user token to ensure it matches the expected type and is not expired.
 
 **Arguments:**  
