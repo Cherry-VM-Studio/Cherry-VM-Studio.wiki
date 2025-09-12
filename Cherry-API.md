@@ -375,7 +375,7 @@ Checks whether a given user has a client account type.
   
 Determines whether a user has all permissions specified by a given mask.  
 Uses bitwise OR to validate against the user’s permissions.
-It is recommended to use the [verify_permissions](#verify_permissions) function instead, unless you need to implement custom behavior when permissions are missing.".
+It is recommended to use the `verify_permissions` [<sub>ref</sub>](#verify_permissions) function instead, unless you need to implement custom behavior for missing permissions.
 
 **Arguments:**  
 - `user: AnyUser` [<sub>ref</sub>](#anyuser) – The user whose permissions are checked.  
