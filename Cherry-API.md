@@ -57,9 +57,16 @@ _This module is responsible for retrieving and managing user data._
 
 </summary>
 
+<details open>
+<summary>
+
+### Models
+
+</summary>
+
 ---
 
-### `AccountTypes`
+#### `AccountTypes`
 
 **Type:**  `Literal`
 
@@ -72,7 +79,7 @@ Represents possible account types in the system.
 
 ---
 
-### `GroupInDB`
+#### `GroupInDB`
 
 **Type:**  `Pydantic Model`
 
@@ -85,7 +92,7 @@ Represents a group stored in the database.
 
 ---
 
-### `RoleInDB`
+#### `RoleInDB`
 
 **Type:**  `Pydantic Model`
 
@@ -99,7 +106,7 @@ Represents a role stored in the database.
 
 ---
 
-### `AdministratorInDB`
+#### `AdministratorInDB`
 
 **Type:**  `Pydantic Model`
 
@@ -119,7 +126,7 @@ Represents an administrator account stored in the database.
 
 ---
 
-### `ClientInDB`
+#### `ClientInDB`
 
 **Type:**  `Pydantic Model`
 
@@ -139,7 +146,7 @@ Represents a client account stored in the database.
 
 ---
 
-### `AdministratorsRoles`
+#### `AdministratorsRoles`
 
 **Type:**  `Pydantic Model`
 
@@ -152,7 +159,7 @@ Represents the database relation between administrators and their roles.
 
 ---
 
-### `ClientsGroups`
+#### `ClientsGroups`
 
 **Type:**  `Pydantic Model`
 
@@ -165,7 +172,7 @@ Represents the database relation between clients and their groups.
 
 ---
 
-### `AnyUserInDB`
+#### `AnyUserInDB`
 
 **Type:**  `Union`
 
@@ -178,7 +185,7 @@ Represents any user type stored in the database.
 
 ---
 
-### `Group`
+#### `Group`
 
 **Type:**  `Pydantic Model`
 
@@ -192,7 +199,7 @@ API response model extending `GroupInDB` [<sub>(ref)&nbsp;</sub>](#groupindb) wi
 
 ---
 
-### `Role`
+#### `Role`
 
 **Type:**  `Pydantic Model`
 
@@ -207,7 +214,7 @@ API response model extending `RoleInDB` [<sub>(ref)&nbsp;</sub>](#roleindb) with
 
 ---
 
-### `Administrator`
+#### `Administrator`
 
 **Type:**  `Pydantic Model`
 
@@ -230,7 +237,7 @@ API response model extending `AdministratorInDB` [<sub>(ref)&nbsp;</sub>](#admin
 
 ---
 
-### `Client`
+#### `Client`
 
 **Type:**  `Pydantic Model`
 
@@ -252,7 +259,7 @@ API response model extending `ClientInDB` [<sub>(ref)&nbsp;</sub>](#clientindb) 
 
 ---
 
-### `AnyUser`
+#### `AnyUser`
 
 **Type:**  `Union`
 
@@ -265,7 +272,7 @@ Represents any user type in API responses.
 
 ---
 
-### `CreatedGroup`
+#### `CreatedGroup`
 
 **Type:**  `Pydantic Model`
 
@@ -279,7 +286,7 @@ Request model for creating a new group. Extends `Group` [<sub>(ref)&nbsp;</sub>]
 
 ---
 
-### `CreateAdministratorForm`
+#### `CreateAdministratorForm`
 
 **Type:**  `Pydantic Model`
 
@@ -300,7 +307,7 @@ Request model for creating a new administrator. Extends `Administrator` [<sub>(r
 
 ---
 
-### `CreateClientForm`
+#### `CreateClientForm`
 
 **Type:**  `Pydantic Model`
 
@@ -322,7 +329,7 @@ Request model for creating a new client. Extends `Client` [<sub>(ref)&nbsp;</sub
 
 ---
 
-### `CreateUserForm`
+#### `CreateUserForm`
 
 **Type:**  `Union`
 
@@ -335,7 +342,7 @@ Represents any valid form for creating a user.
 
 ---
 
-### `ModifyUserForm`
+#### `ModifyUserForm`
 
 **Type:**  `Pydantic Model`
 
@@ -352,7 +359,7 @@ Request model for modifying user details.
 
 ---
 
-### `Filters`
+#### `Filters`
 
 **Type:**  `Pydantic Model`
 
@@ -364,9 +371,11 @@ Represents filter parameters for querying users.
 - `group: UUID | None` – Filter by group ID.  
 - `role: UUID | None` – Filter by role ID.
 
+</details>
+
 ---
 
-### `is_admin`
+#### `is_admin`
 
 **Type:**  `Function`
 
@@ -381,7 +390,7 @@ Checks whether a given user has an administrator account type.
 
 ---
 
-### `is_client`
+#### `is_client`
 
 **Type:**  `Function`
 
@@ -396,7 +405,7 @@ Checks whether a given user has a client account type.
 
 ---
 
-### `has_permissions`
+#### `has_permissions`
 
 **Type:**  `Function`
 
@@ -414,7 +423,7 @@ It is recommended to use the [verify_permissions](#verify_permissions) function 
 
 ---
 
-### `verify_permissions`
+#### `verify_permissions`
 
 **Type:**  `Function`
 
@@ -434,7 +443,7 @@ Raises an exception if not.
 
 ---
 
-### `verify_can_manage_user`
+#### `verify_can_manage_user`
 
 **Type:**  `Function`
 
@@ -455,7 +464,7 @@ Managing other users requires elevated permissions depending on the target’s a
 
 ---
 
-### `verify_can_change_password`
+#### `verify_can_change_password`
 
 **Type:**  `Function`
 
@@ -476,7 +485,7 @@ Changing other users’ passwords requires elevated permissions depending on the
 
 ---
 
-### `verify_permission_integrity`
+#### `verify_permission_integrity`
 
 **Type:**  `Function`
 
@@ -492,7 +501,7 @@ This is used to verify the integrity of assigned roles against the system’s ma
 
 ---
 
-### `get_parent_table`
+#### `get_parent_table`
 
 **Type:**  `Function`
 
@@ -507,7 +516,7 @@ Returns the database table name (`administrators` or `clients`) corresponding to
 
 ---
 
-### `get_administrators`
+#### `get_administrators`
 
 **Type:**  `Function`
 
@@ -519,7 +528,7 @@ Fetches all administrators from the database, attaching their associated roles a
 
 ---
 
-### `get_clients`
+#### `get_clients`
 
 **Type:**  `Function`
 
@@ -531,7 +540,7 @@ Fetches all clients from the database, attaching their associated groups.
 
 ---
 
-### `get_all_users`
+#### `get_all_users`
 
 **Type:**  `Function`
 
@@ -543,7 +552,7 @@ Fetches all users (administrators and clients) from the database.
 
 ---
 
-### `get_administrator_by_field`
+#### `get_administrator_by_field`
 
 **Type:**  `Function`
 
@@ -559,7 +568,7 @@ Retrieves an administrator from the database by a specific field and attaches th
 
 ---
 
-### `get_client_by_field`
+#### `get_client_by_field`
 
 **Type:**  `Function`
 
@@ -575,7 +584,7 @@ Retrieves a client from the database by a specific field and attaches their grou
 
 ---
 
-### `get_user_by_field`
+#### `get_user_by_field`
 
 **Type:**  `Function`
 
@@ -591,7 +600,7 @@ Retrieves any user (administrator or client) by a specific field.
 
 ---
 
-### `get_user_by_username`
+#### `get_user_by_username`
 
 **Type:**  `Function`
 
@@ -606,7 +615,7 @@ Retrieves a user by their username.
 
 ---
 
-### `get_user_by_email`
+#### `get_user_by_email`
 
 **Type:**  `Function`
 
@@ -621,7 +630,7 @@ Retrieves a user by their email.
 
 ---
 
-### `get_user_by_uuid`
+#### `get_user_by_uuid`
 
 **Type:**  `Function`
 
@@ -636,7 +645,7 @@ Retrieves a user by their UUID.
 
 ---
 
-### `get_filtered_users`
+#### `get_filtered_users`
 
 **Type:**  `Function`
 
@@ -651,7 +660,7 @@ Fetches users (administrators and/or clients) filtered by role, group, or accoun
 
 ---
 
-### `delete_user_by_uuid`
+#### `delete_user_by_uuid`
 
 **Type:**  `Function`
 
@@ -670,7 +679,7 @@ Ensures administrator role integrity is preserved before committing.
 
 ---
 
-### `create_user`
+#### `create_user`
 
 **Type:**  `Function`
 
@@ -685,7 +694,7 @@ Creates a new user (administrator or client), inserting them into the database w
 
 ---
 
-### `modify_user`
+#### `modify_user`
 
 **Type:**  `Function`
 
@@ -703,7 +712,7 @@ Ensures proper updates for administrators and clients.
 
 ---
 
-### `change_user_password`
+#### `change_user_password`
 
 **Type:**  `Function`
 
@@ -722,7 +731,7 @@ Changes the password of a user, ensuring it meets complexity requirements.
 
 ---
 
-### `update_user_last_active`
+#### `update_user_last_active`
 
 **Type:**  `Function`
 
@@ -737,7 +746,7 @@ Updates the `last_active` timestamp of a user to the current time.
 
 ---
 
-### `get_group_by_field`
+#### `get_group_by_field`
 
 **Type:** `Function`  
 
@@ -753,7 +762,7 @@ Fetches a group by a given field (e.g., `uuid`, `name`) and attaches its related
 
 ---
 
-### `get_group_by_name`
+#### `get_group_by_name`
 
 **Type:** `Function`  
 
@@ -768,7 +777,7 @@ Fetches a group by its **name**.
 
 ---
 
-### `get_group_by_uuid`
+#### `get_group_by_uuid`
 
 **Type:** `Function`  
 
@@ -783,7 +792,7 @@ Fetches a group by its **UUID**.
 
 ---
 
-### `get_all_groups`
+#### `get_all_groups`
 
 **Type:** `Function`  
 
@@ -795,7 +804,7 @@ Fetches all groups from the database and attaches all linked clients.
 
 ---
 
-### `delete_group_by_uuid`
+#### `delete_group_by_uuid`
 
 **Type:** `Function`  
 
@@ -810,7 +819,7 @@ Deletes a group by its UUID.
 
 ---
 
-### `create_group`
+#### `create_group`
 
 **Type:** `Function`  
 
@@ -829,7 +838,7 @@ Creates a new group and assigns clients to it.
 
 ---
 
-### `update_user_groups`
+#### `update_user_groups`
 
 **Type:** `Function`  
 
@@ -843,7 +852,7 @@ Updates the set of groups a client belongs to by calculating differences between
 
 ---
 
-### `join_user_to_group`
+#### `join_user_to_group`
 
 **Type:** `Function`  
 
@@ -859,7 +868,7 @@ Adds a client to a group.
 
 ---
 
-### `remove_user_from_group`
+#### `remove_user_from_group`
 
 **Type:** `Function`  
 
@@ -875,7 +884,7 @@ Removes a client from a group.
 
 ---
 
-### `get_role_by_field`
+#### `get_role_by_field`
 
 **Type:** `Function`  
 
@@ -891,7 +900,7 @@ Fetches a role by a specified field and attaches all associated administrators.
 
 ---
 
-### `get_role_by_name`
+#### `get_role_by_name`
 
 **Type:** `Function`  
 
@@ -906,7 +915,7 @@ Fetches a role by its **name**.
 
 ---
 
-### `get_role_by_uuid`
+#### `get_role_by_uuid`
 
 **Type:** `Function`  
 
@@ -921,7 +930,7 @@ Fetches a role by its **UUID**.
 
 ---
 
-### `get_all_roles`
+#### `get_all_roles`
 
 **Type:** `Function`  
 
@@ -933,7 +942,7 @@ Fetches all roles and attaches administrators assigned to each role.
 
 ---
 
-### `verify_role_integrity`
+#### `verify_role_integrity`
 
 **Type:** `Function`  
 
@@ -948,7 +957,7 @@ Verifies that all assigned roles together cover the full set of system permissio
 
 ---
 
-### `grant_role_to_user`
+#### `grant_role_to_user`
 
 **Type:** `Function`  
 
@@ -966,7 +975,7 @@ Grants a role to an administrator user if the logged-in user has sufficient perm
 
 ---
 
-### `revoke_role_from_user`
+#### `revoke_role_from_user`
 
 **Type:** `Function`  
 
@@ -984,7 +993,7 @@ Revokes a role from an administrator user, ensuring that permission integrity is
 
 ---
 
-### `update_user_roles`
+#### `update_user_roles`
 
 **Type:** `Function`  
 
@@ -1011,7 +1020,7 @@ _This module is responsible for providing authentication to the application. It 
 
 ---
 
-### `Token`
+#### `Token`
 
 **Type:**  `Type Alias / Dependency`
 
@@ -1023,7 +1032,7 @@ Represents a JWT token string retrieved from an OAuth2 password bearer scheme. U
 
 ---
 
-### `TokenTypes`
+#### `TokenTypes`
 
 **Type:**  `Literal`
 
@@ -1036,7 +1045,7 @@ Specifies the type of token.
 
 ---
 
-### `Tokens`
+#### `Tokens`
 
 **Type:**  `Pydantic Model`
 
@@ -1049,7 +1058,7 @@ Represents a pair of JWT tokens (access and refresh) issued for a user.
 
 ---
 
-### `validate_user_token`
+#### `validate_user_token`
 
 **Type:**  `Function`
 
@@ -1069,7 +1078,7 @@ Validates a user token to ensure it matches the expected type and is not expired
 
 ---
 
-### `authenticate_user`
+#### `authenticate_user`
 
 **Type:**  `Function`
 
@@ -1086,7 +1095,7 @@ Authenticates a user by verifying their username and password.
 
 ---
 
-### `get_authenticated_user`
+#### `get_authenticated_user`
 
 **Type:**  `Function`
 
@@ -1105,7 +1114,7 @@ Retrieves the authenticated user from an access token.
 
 ---
 
-### `get_authenticated_administrator`
+#### `get_authenticated_administrator`
 
 **Type:**  `Function`
 
@@ -1125,7 +1134,7 @@ Retrieves the authenticated administrator from an access token and ensures the u
 
 ---
 
-### `get_user_from_refresh_token`
+#### `get_user_from_refresh_token`
 
 **Type:**  `Function`
 
@@ -1144,7 +1153,7 @@ Retrieves the authenticated user from a refresh token.
 
 ---
 
-### `verify_password`
+#### `verify_password`
 
 **Type:**  `Function`
 
@@ -1160,7 +1169,7 @@ Verifies whether a plain-text password matches a hashed password.
 
 ---
 
-### `hash_password`
+#### `hash_password`
 
 **Type:**  `Function`
 
@@ -1175,7 +1184,7 @@ Hashes a plain-text password using the configured password hashing context.
 
 ---
 
-### `create_token`
+#### `create_token`
 
 **Type:**  `Function`
 
@@ -1192,7 +1201,7 @@ Creates a JWT token of the specified type with the given payload and expiration 
 
 ---
 
-### `create_access_token`
+#### `create_access_token`
 
 **Type:**  `Function`
 
@@ -1208,7 +1217,7 @@ Creates an access token with the given payload and expiration time.
 
 ---
 
-### `create_refresh_token`
+#### `create_refresh_token`
 
 **Type:**  `Function`
 
@@ -1224,7 +1233,7 @@ Creates a refresh token with the given payload and expiration time.
 
 ---
 
-### `get_user_tokens`
+#### `get_user_tokens`
 
 **Type:**  `Function`
 
@@ -1239,7 +1248,7 @@ Generates both access and refresh tokens for a given user.
 
 ---
 
-### `is_token_of_type`
+#### `is_token_of_type`
 
 **Type:**  `Function`
 
@@ -1255,7 +1264,7 @@ Checks whether a JWT payload corresponds to a specific token type.
 
 ---
 
-### `is_access_token`
+#### `is_access_token`
 
 **Type:**  `Function`
 
@@ -1270,7 +1279,7 @@ Determines whether a JWT payload is an access token.
 
 ---
 
-### `is_refresh_token`
+#### `is_refresh_token`
 
 **Type:**  `Function`
 
@@ -1285,7 +1294,7 @@ Determines whether a JWT payload is a refresh token.
 
 ---
 
-### `DependsOnAdministrativeAuthentication`
+#### `DependsOnAdministrativeAuthentication`
 
 **Type:**  `Annotated Type`
 
@@ -1300,7 +1309,7 @@ Dependency annotation for FastAPI routes that require administrator authenticati
 
 ---
 
-### `DependsOnAuthentication`
+#### `DependsOnAuthentication`
 
 **Type:**  `Annotated Type`
 
@@ -1315,7 +1324,7 @@ Dependency annotation for FastAPI routes that require user authentication.
 
 ---
 
-### `DependsOnRefreshToken`
+#### `DependsOnRefreshToken`
 
 **Type:**  `Annotated Type`
 
