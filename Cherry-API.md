@@ -46,6 +46,318 @@ It is recommended to avoid importing entire modules to prevent circular import i
 <br/><br/>
 # Documentation
 
+## Users Module
+_This module is responsible for retrieving and managing user data._
+
+---
+
+### `AccountTypes`
+
+**Type:**  `Literal`
+
+**Description:**  
+Represents possible account types in the system.
+
+**Values:**  
+- `"administrative"` – Administrative account.  
+- `"client"` – Client account.
+
+---
+
+### `GroupInDB`
+
+**Type:**  `Pydantic Model`
+
+**Description:**  
+Represents a group stored in the database.
+
+**Fields:**  
+- `uuid: UUID` – Unique identifier of the group.  
+- `name: str` – Name of the group.
+
+---
+
+### `RoleInDB`
+
+**Type:**  `Pydantic Model`
+
+**Description:**  
+Represents a role stored in the database.
+
+**Fields:**  
+- `uuid: UUID` – Unique identifier of the role.  
+- `name: str` – Name of the role.  
+- `permissions: int` – Permission level (bitmask or numeric value).
+
+---
+
+### `AdministratorInDB`
+
+**Type:**  `Pydantic Model`
+
+**Description:**  
+Represents an administrator account stored in the database.
+
+**Fields:**  
+- `uuid: UUID` – Unique identifier of the administrator.  
+- `password: str` – Hashed password.  
+- `username: str` – Username of the administrator.  
+- `email: str | None` – Optional email address.  
+- `name: str | None` – Optional first name.  
+- `surname: str | None` – Optional surname.  
+- `creation_date: date` – Date of account creation. Defaults to today.  
+- `last_active: datetime | None` – Last login timestamp.  
+- `disabled: bool` – Whether the account is disabled. Defaults to `False`.
+
+---
+
+### `ClientInDB`
+
+**Type:**  `Pydantic Model`
+
+**Description:**  
+Represents a client account stored in the database.
+
+**Fields:**  
+- `uuid: UUID` – Unique identifier of the client.  
+- `password: str` – Hashed password.  
+- `username: str` – Username of the client.  
+- `email: str | None` – Optional email address.  
+- `name: str | None` – Optional first name.  
+- `surname: str | None` – Optional surname.  
+- `creation_date: date` – Date of account creation. Defaults to today.  
+- `last_active: datetime | None` – Last login timestamp.  
+- `disabled: bool` – Whether the account is disabled. Defaults to `False`.
+
+---
+
+### `AdministratorsRoles`
+
+**Type:**  `Pydantic Model`
+
+**Description:**  
+Represents the database relation between administrators and their roles.
+
+**Fields:**  
+- `administrator_uuid: UUID` – Identifier of the administrator.  
+- `role_uuid: UUID` – Identifier of the role.
+
+---
+
+### `ClientsGroups`
+
+**Type:**  `Pydantic Model`
+
+**Description:**  
+Represents the database relation between clients and their groups.
+
+**Fields:**  
+- `client_uuid: UUID` – Identifier of the client.  
+- `group_uuid: UUID` – Identifier of the group.
+
+---
+
+### `AnyUserInDB`
+
+**Type:**  `Union`
+
+**Description:**  
+Represents any user type stored in the database.  
+
+**Possible Values:**  
+- `AdministratorInDB`  
+- `ClientInDB`
+
+---
+
+### `Group`
+
+**Type:**  `Pydantic Model`
+
+**Description:**  
+API response model extending `GroupInDB` with associated users.
+
+**Fields:**  
+- `uuid: UUID` – Group ID.  
+- `name: str` – Group name.  
+- `users: list[ClientInDB]` – Users in the group.
+
+---
+
+### `Role`
+
+**Type:**  `Pydantic Model`
+
+**Description:**  
+API response model extending `RoleInDB` with associated administrators.
+
+**Fields:**  
+- `uuid: UUID` – Role ID.  
+- `name: str` – Role name.  
+- `permissions: int` – Permission level.  
+- `users: list[AdministratorInDB]` – Administrators with this role.
+
+---
+
+### `Administrator`
+
+**Type:**  `Pydantic Model`
+
+**Description:**  
+API response model extending `AdministratorInDB` with additional fields for account type, roles, and permissions.
+
+**Fields:**  
+- `uuid: UUID` – Unique identifier of the administrator.  
+- `password: str` – Hashed password.  
+- `username: str` – Username of the administrator.  
+- `email: str | None` – Optional email address.  
+- `name: str | None` – Optional first name.  
+- `surname: str | None` – Optional surname.  
+- `creation_date: date` – Date of account creation. Defaults to today.  
+- `last_active: datetime | None` – Last login timestamp.  
+- `disabled: bool` – Whether the account is disabled. Defaults to `False`.
+- `account_type: Literal["administrative"]` – Always `"administrative"`.  
+- `roles: list[RoleInDB]` – Roles assigned to the administrator.  
+- `permissions: int` – Permission level.  
+
+---
+
+### `Client`
+
+**Type:**  `Pydantic Model`
+
+**Description:**  
+API response model extending `ClientInDB` with account type and groups.
+
+**Fields:**  
+- `uuid: UUID` – Unique identifier of the client.  
+- `password: str` – Hashed password.  
+- `username: str` – Username of the client.  
+- `email: str | None` – Optional email address.  
+- `name: str | None` – Optional first name.  
+- `surname: str | None` – Optional surname.  
+- `creation_date: date` – Date of account creation. Defaults to today.  
+- `last_active: datetime | None` – Last login timestamp.  
+- `disabled: bool` – Whether the account is disabled. Defaults to `False`. 
+- `account_type: Literal["client"]` – Always `"client"`.  
+- `groups: list[GroupInDB]` – Groups the client belongs to.  
+
+---
+
+### `AnyUser`
+
+**Type:**  `Union`
+
+**Description:**  
+Represents any user type in API responses.  
+
+**Possible Values:**  
+- `Administrator`  
+- `Client`
+
+---
+
+### `CreatedGroup`
+
+**Type:**  `Pydantic Model`
+
+**Description:**  
+Request model for creating a new group. Extends `Group` and auto-generates a UUID on initialization.
+
+**Fields:**  
+- `uuid: UUID | None` – Auto-generated UUID even if one was provided.  
+- `name: str` – Group name.  
+- `users: list[UUID]` – UUIDs of users in the group.
+
+---
+
+### `CreateAdministratorForm`
+
+**Type:**  `Pydantic Model`
+
+**Description:**  
+Request model for creating a new administrator. Extends `Administrator` and auto-generates a UUID on initialization.
+
+**Fields:**  
+- `uuid: UUID | None` – Auto-generated UUID even if one was provided.
+- `username: str` – Username of the administrator.  
+- `password: str` – Hashed password.  
+- `email: str | None` – Optional email address.  
+- `name: str | None` – Optional first name.  
+- `surname: str | None` – Optional surname.  
+- `creation_date: date` – Date of account creation. Defaults to today.  
+- `last_active: datetime | None` – Last login timestamp.  
+- `disabled: bool` – Whether the account is disabled. Defaults to `False`.
+- `roles: list[UUID]` – UUIDs of assigned roles.  
+
+---
+
+### `CreateClientForm`
+
+**Type:**  `Pydantic Model`
+
+**Description:**  
+Request model for creating a new client. Extends `Client` and auto-generates a UUID on initialization.
+
+**Fields:**  
+- `uuid: UUID | None` – Auto-generated UUID even if one was provided.
+- `username: str` – Username of the client.  
+- `password: str` – Hashed password.  
+- `email: str | None` – Optional email address.  
+- `name: str | None` – Optional first name.  
+- `surname: str | None` – Optional surname.  
+- `creation_date: date` – Date of account creation. Defaults to today.  
+- `last_active: datetime | None` – Last login timestamp.  
+- `disabled: bool` – Whether the account is disabled. Defaults to `False`.
+- `groups: list[UUID]` – UUIDs of assigned groups.  
+- Other inherited fields from `Client`.
+
+---
+
+### `CreateUserForm`
+
+**Type:**  `Union`
+
+**Description:**  
+Represents any valid form for creating a user.  
+
+**Possible Values:**  
+- `CreateAdministratorForm`  
+- `CreateClientForm`
+
+---
+
+### `ModifyUserForm`
+
+**Type:**  `Pydantic Model`
+
+**Description:**  
+Request model for modifying user details.
+
+**Fields:**  
+- `username: str | None` – New username.  
+- `email: str | None` – New email.  
+- `name: str | None` – New first name.  
+- `surname: str | None` – New surname.  
+- `roles: list[UUID] | None` – New roles for administrator users.  
+- `groups: list[UUID] | None` – New groups for client users.
+
+---
+
+### `Filters`
+
+**Type:**  `Pydantic Model`
+
+**Description:**  
+Represents filter parameters for querying users.
+
+**Fields:**  
+- `account_type: AccountTypes | None` – Filter by account type.  
+- `group: UUID | None` – Filter by group ID.  
+- `role: UUID | None` – Filter by role ID.
+
+---
+
 ## Authentication Module
 _This module is responsible for providing authentication to the application. It exports various functions for verifying and hashing credentials, as well as validating and generating access tokens._
 
