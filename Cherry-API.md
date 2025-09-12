@@ -5,11 +5,11 @@ Cherry API is a core component of the CVMS Stack, serving as an intermediate lay
 - [Structure](#Structure)
 - [Documentation](#Documentation)
 
-# Technologies
+## Technologies
 The API is built upon the FastAPI Python Library. Its other main dependencies include, but are not limited to:
 - Libvirt Virtualization API - enabling direct interaction with virtual machines.
 - Psycopg - responsible for connecting with the [CVMS' PostgreSQL Database](PostgreSQL-Database)
 
-# Structure
+## Structure
 
-# Documentation
+## Documentation
