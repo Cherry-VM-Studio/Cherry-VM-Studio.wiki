@@ -184,48 +184,34 @@ Retrieves the authenticated user from a refresh token.
 
 ---
 
-### `DependsOnAdministrativeAuthentication`
+### `verify_password`
 
-**Type:**  `Annotated Type`
+**Type:**  `Function`
 
 **Description:**  
-Dependency annotation for FastAPI routes that require administrator authentication.
+Verifies whether a plain-text password matches a hashed password.
+
+**Arguments:**  
+- `plain_password: str` – The plain-text password to verify.  
+- `hashed_password: str` – The hashed password to compare against.
 
 **Returns:**  
-`Administrator` – The authenticated administrator object.
-
-**Raises:**  
-- `HTTPException` – If the user is not an administrator or token validation fails.
+- `bool` – `True` if the password matches, otherwise `False`.
 
 ---
 
-### `DependsOnAuthentication`
+### `hash_password`
 
-**Type:**  `Annotated Type`
-
-**Description:**  
-Dependency annotation for FastAPI routes that require user authentication.
-
-**Returns:**  
-`AnyUser` – The authenticated user object.
-
-**Raises:**  
-- `CredentialsException` – If token validation fails.
-
----
-
-### `DependsOnRefreshToken`
-
-**Type:**  `Annotated Type`
+**Type:**  `Function`
 
 **Description:**  
-Dependency annotation for FastAPI routes that require a valid refresh token.
+Hashes a plain-text password using the configured password hashing context.
+
+**Arguments:**  
+- `plain_password: str` – The plain-text password to hash.
 
 **Returns:**  
-`AnyUser` – The authenticated user object associated with the refresh token.
-
-**Raises:**  
-- `CredentialsException` – If token validation fails. 
+- `str` – The securely hashed password.
 
 ---
 
@@ -339,7 +325,50 @@ Determines whether a JWT payload is a refresh token.
 
 ---
 
+### `DependsOnAdministrativeAuthentication`
 
+**Type:**  `Annotated Type`
+
+**Description:**  
+Dependency annotation for FastAPI routes that require administrator authentication.
+
+**Returns:**  
+`Administrator` – The authenticated administrator object.
+
+**Raises:**  
+- `HTTPException` – If the user is not an administrator or token validation fails.
+
+---
+
+### `DependsOnAuthentication`
+
+**Type:**  `Annotated Type`
+
+**Description:**  
+Dependency annotation for FastAPI routes that require user authentication.
+
+**Returns:**  
+`AnyUser` – The authenticated user object.
+
+**Raises:**  
+- `CredentialsException` – If token validation fails.
+
+---
+
+### `DependsOnRefreshToken`
+
+**Type:**  `Annotated Type`
+
+**Description:**  
+Dependency annotation for FastAPI routes that require a valid refresh token.
+
+**Returns:**  
+`AnyUser` – The authenticated user object associated with the refresh token.
+
+**Raises:**  
+- `CredentialsException` – If token validation fails. 
+
+---
 
 
 
