@@ -6,7 +6,8 @@ Cherry API is a core component of the CVMS Stack, serving as an intermediate lay
 - [Documentation](#Documentation)
 <br/><br/>
 ## Technologies
-The API is built upon the FastAPI Python Library. Its other main dependencies include, but are not limited to:
+Cherry API is primarily built using functional Python, with certain modules following an object-oriented approach. Pydantic is used for defining data models and documenting variable types.<br/><br/>
+The core of the API is built upon the FastAPI Library. Its other main dependencies include, but are not limited to:
 - Libvirt Virtualization API - enabling direct interaction with virtual machines.
 - Psycopg - responsible for connecting with the [CVMS' PostgreSQL Database](PostgreSQL-Database).
 <br/><br/>
@@ -24,5 +25,25 @@ These top-level modules reference lower-level modules as presented in the graphi
 
 > **Exception:** It is permitted to import class models from the same or higher-level modules in the hierarchy.
 
+### Creating new modules
+Each module is required to:
+1. Include the `__init__.py` file.
+2. Export all submodules by default.
+3. Follow the naming conventions for the included files:
+   - `models.py` – contains all module-specific data models
+4. Be placed in the `/api/application/` directory within the `/API` project.
+
+Notes:
+- Modules can include submodules to improve code organization.
+- It is recommended that the `__init__.py` file contains only exports, for example:
+   ```py
+   from .constants import *
+   from .functions import *
+   from .models import *
+   ```
+### Using modules
+It is recommended to avoid importing entire modules to prevent circular import issues.<br/>
+- ❌ `from application.users import *`<br/>
+- ✔ `from application.users.permissions import *` or `from application.users.permissions import verify_permissions`<br/>
 <br/><br/>
 ## Documentation
