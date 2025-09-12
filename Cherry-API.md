@@ -51,16 +51,54 @@ _This module is responsible for providing authentication to the application. It 
 
 ---
 
+### `Token`
+
+**Type:**  `Type Alias / Dependency`
+
+**Description:**  
+Represents a JWT token string retrieved from an OAuth2 password bearer scheme. Used as a dependency in FastAPI routes to automatically extract the token from requests.
+
+**Type Details:**  
+- `str` – The token string extracted from the request header using `Depends(oauth2_scheme)`.
+
+---
+
+### `TokenTypes`
+
+**Type:**  `Literal`
+
+**Description:**  
+Specifies the type of token.
+
+**Values:**  
+- `'access'` – Represents an access token.  
+- `'refresh'` – Represents a refresh token.
+
+---
+
+### `Tokens`
+
+**Type:**  `Pydantic Model`
+
+**Description:**  
+Represents a pair of JWT tokens (access and refresh) issued for a user.
+
+**Fields:**  
+- `access_token: [Token](#Token)` – The access token string.  
+- `refresh_token: [Token](#Token)` – The refresh token string.
+
+---
+
 ### `validate_user_token`
 
-**Type:** `Function`
+**Type:**  `Function`
 
 **Description:**  
 Validates a user token to ensure it matches the expected type and is not expired.
 
 **Arguments:**  
-- `token: Token` – The token object to validate.  
-- `token_type: TokenTypes` – The type of token expected (e.g., access, refresh).
+- `token: [Token](#Token)` – The token object to validate.  
+- `token_type: [TokenTypes](#TokenTypes)` – The type of token expected (e.g., access, refresh).
 
 **Returns:**  
 - `AnyUser` – The authenticated user object if the token is valid.
@@ -96,7 +134,7 @@ Authenticates a user by verifying their username and password.
 Retrieves the authenticated user from an access token.
 
 **Arguments:**  
-- `token: Token` – The access token of the user.
+- `token: [Token](#Token)` – The access token of the user.
 
 **Returns:**  
 - `AnyUser` – The authenticated user object if the token is valid.
@@ -115,7 +153,7 @@ Retrieves the authenticated user from an access token.
 Retrieves the authenticated administrator from an access token and ensures the user has administrative privileges.
 
 **Arguments:**  
-- `token: Token` – The access token of the user.
+- `token: [Token](#Token)` – The access token of the user.
 
 **Returns:**  
 - `Administrator` – The administrator user object if authentication and authorization succeed.
@@ -135,7 +173,7 @@ Retrieves the authenticated administrator from an access token and ensures the u
 Retrieves the authenticated user from a refresh token.
 
 **Arguments:**  
-- `token: Token` – The refresh token of the user.
+- `token: [Token](#Token)` – The refresh token of the user.
 
 **Returns:**  
 `AnyUser` – The authenticated user object if the refresh token is valid.
@@ -191,7 +229,115 @@ Dependency annotation for FastAPI routes that require a valid refresh token.
 
 ---
 
+### `create_token`
 
+**Type:**  `Function`
+
+**Description:**  
+Creates a JWT token of the specified type with the given payload and expiration time.
+
+**Arguments:**  
+- `type: TokenTypes` – The type of token to create (e.g., access, refresh).  
+- `data: dict` – The payload data to include in the token.  
+- `expires_delta: timedelta` – The time duration after which the token will expire.
+
+**Returns:**  
+- `Token` – The encoded JWT token.
+
+---
+
+### `create_access_token`
+
+**Type:**  `Function`
+
+**Description:**  
+Creates an access token with the given payload and expiration time.
+
+**Arguments:**  
+- `data: dict` – The payload data to include in the token.  
+- `expires_delta: timedelta` – The time duration after which the token will expire.
+
+**Returns:**  
+- `Token` – The encoded access token.
+
+---
+
+### `create_refresh_token`
+
+**Type:**  `Function`
+
+**Description:**  
+Creates a refresh token with the given payload and expiration time.
+
+**Arguments:**  
+- `data: dict` – The payload data to include in the token.  
+- `expires_delta: timedelta` – The time duration after which the token will expire.
+
+**Returns:**  
+- `Token` – The encoded refresh token.
+
+---
+
+### `get_user_tokens`
+
+**Type:**  `Function`
+
+**Description:**  
+Generates both access and refresh tokens for a given user.
+
+**Arguments:**  
+- `user: AnyUser` – The user for whom the tokens are being created.
+
+**Returns:**  
+- `Tokens` – An object containing `access_token` and `refresh_token`.
+
+---
+
+### `is_token_of_type`
+
+**Type:**  `Function`
+
+**Description:**  
+Checks whether a JWT payload corresponds to a specific token type.
+
+**Arguments:**  
+- `payload: dict` – The decoded JWT payload.  
+- `token_type: TokenTypes` – The type to check against (e.g., access, refresh).
+
+**Returns:**  
+- `bool` – `True` if the payload matches the token type, otherwise `False`.
+
+---
+
+### `is_access_token`
+
+**Type:**  `Function`
+
+**Description:**  
+Determines whether a JWT payload is an access token.
+
+**Arguments:**  
+- `payload: dict` – The decoded JWT payload.
+
+**Returns:**  
+- `bool` – `True` if the payload is an access token, otherwise `False`.
+
+---
+
+### `is_refresh_token`
+
+**Type:**  `Function`
+
+**Description:**  
+Determines whether a JWT payload is a refresh token.
+
+**Arguments:**  
+- `payload: dict` – The decoded JWT payload.
+
+**Returns:**  
+- `bool` – `True` if the payload is a refresh token, otherwise `False`.
+
+---
 
 
 
