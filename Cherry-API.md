@@ -51,9 +51,9 @@ It is recommended to avoid importing entire modules to prevent circular import i
 
 ## Users Module
 
-</summary>
-
 _This module is responsible for retrieving and managing user data._
+
+</summary>
 
 ### `AccountTypes`
 
@@ -368,9 +368,9 @@ Represents filter parameters for querying users.
 
 ## Authentication Module
 
-</summary>
-
 _This module is responsible for providing authentication to the application. It exports various functions for verifying and hashing credentials, as well as validating and generating access tokens._
+
+</summary>
 
 ---
 
