@@ -46,7 +46,7 @@ It is recommended to avoid importing entire modules to prevent circular import i
 <br/><br/>
 # Documentation
 
-<details>
+<details open>
 <summary>
 
 ## Users Module
@@ -998,7 +998,7 @@ Updates a user’s assigned roles, adding new roles and removing old ones as nec
 ---
 
 </details>
-<details>
+<details open>
 <summary>
 
 ## Authentication Module
