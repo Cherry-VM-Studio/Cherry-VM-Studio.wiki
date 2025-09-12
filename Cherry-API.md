@@ -371,11 +371,8 @@ Checks whether a given user has a client account type.
 ---
 
 #### `has_permissions`
-
   
-Determines whether a user has all permissions specified by a given mask.  
-Uses bitwise OR to validate against the user’s permissions.
-It is recommended to use the `verify_permissions` [<sub>ref</sub>](#verify_permissions) function instead, unless you need to implement custom behavior for missing permissions.
+Determines whether a user has all permissions specified by a given mask. Uses bitwise OR to validate against the user’s permissions. It is recommended to use the `verify_permissions` [<sub>ref</sub>](#verify_permissions) function instead, unless you need to implement custom behavior for missing permissions.
 
 **Arguments:**  
 - `user: AnyUser` [<sub>ref</sub>](#anyuser) – The user whose permissions are checked.  
@@ -387,10 +384,8 @@ It is recommended to use the `verify_permissions` [<sub>ref</sub>](#verify_permi
 ---
 
 #### `verify_permissions`
-
   
-Validates that a user has the required permissions.  
-Raises an exception if not.
+Validates that a user has the required permissions. Raises an exception if not.
 
 **Arguments:**  
 - `user: AnyUser` [<sub>ref</sub>](#anyuser) – The user to validate.  
@@ -407,9 +402,7 @@ Raises an exception if not.
 #### `verify_can_manage_user`
 
   
-Checks whether the current user has permission to manage another user.  
-A user can always manage themselves.  
-Managing other users requires elevated permissions depending on the target’s account type.
+Checks whether the current user has permission to manage another user. A user can always manage themselves. Managing other users requires elevated permissions depending on the target’s account type.
 
 **Arguments:**  
 - `current_user: AnyUser` [<sub>ref</sub>](#anyuser) – The user performing the action.  
@@ -424,11 +417,8 @@ Managing other users requires elevated permissions depending on the target’s a
 ---
 
 #### `verify_can_change_password`
-
   
-Checks whether the current user has permission to change another user’s password.  
-A user can always change their own password.  
-Changing other users’ passwords requires elevated permissions depending on the target’s account type.
+Checks whether the current user has permission to change another user’s password. A user can always change their own password. Changing other users’ passwords requires elevated permissions depending on the target’s account type.
 
 **Arguments:**  
 - `current_user: AnyUser` [<sub>ref</sub>](#anyuser) – The user performing the action.  
@@ -443,10 +433,8 @@ Changing other users’ passwords requires elevated permissions depending on the
 ---
 
 #### `verify_permission_integrity`
-
   
-Ensures that the combined permissions of all assigned roles add up to the full permission set.  
-This is used to verify the integrity of assigned roles against the system’s maximum possible permissions.
+Ensures that the combined permissions of all assigned roles add up to the full permission set. This is used to verify the integrity of assigned roles against the system’s maximum possible permissions.
 
 **Arguments:**  
 - `assigned_roles: RoleInDB` [<sub>ref</sub>](#roleindb) – A collection of roles assigned to the user.
@@ -593,10 +581,8 @@ Fetches users (administrators and/or clients) filtered by role, group, or accoun
 ---
 
 #### `delete_user_by_uuid`
-
   
-Deletes a user (administrator or client) by UUID.  
-Ensures administrator role integrity is preserved before committing.
+Deletes a user (administrator or client) by UUID. Ensures administrator role integrity is preserved before committing.
 
 **Arguments:**  
 - `uuid: str` – The UUID of the user to delete.
@@ -611,7 +597,6 @@ Ensures administrator role integrity is preserved before committing.
 
 #### `create_user`
 
-  
 Creates a new user (administrator or client), inserting them into the database with hashed password and assigned roles/groups.
 
 **Arguments:**  
@@ -623,10 +608,8 @@ Creates a new user (administrator or client), inserting them into the database w
 ---
 
 #### `modify_user`
-
   
-Modifies an existing user’s data (username, email, name, surname, roles, or groups).  
-Ensures proper updates for administrators and clients.
+Modifies an existing user’s data (username, email, name, surname, roles, or groups). Ensures proper updates for administrators and clients.
 
 **Arguments:**  
 - `logged_in_user: AnyUser` [<sub>ref</sub>](#anyuser) – The user performing the modification.  
@@ -639,7 +622,6 @@ Ensures proper updates for administrators and clients.
 ---
 
 #### `change_user_password`
-
   
 Changes the password of a user, ensuring it meets complexity requirements.
 
@@ -670,8 +652,7 @@ Updates the `last_active` timestamp of a user to the current time.
 
 #### `get_group_by_field`
 
-**Type:** `Function`  
-
+ 
   
 Fetches a group by a given field (e.g., `uuid`, `name`) and attaches its related users.  
 
@@ -686,8 +667,7 @@ Fetches a group by a given field (e.g., `uuid`, `name`) and attaches its related
 
 #### `get_group_by_name`
 
-**Type:** `Function`  
-
+ 
   
 Fetches a group by its **name**.  
 
@@ -701,9 +681,6 @@ Fetches a group by its **name**.
 
 #### `get_group_by_uuid`
 
-**Type:** `Function`  
-
-  
 Fetches a group by its **UUID**.  
 
 **Arguments:**  
@@ -716,9 +693,6 @@ Fetches a group by its **UUID**.
 
 #### `get_all_groups`
 
-**Type:** `Function`  
-
-  
 Fetches all groups from the database and attaches all linked clients.  
 
 **Returns:**  
@@ -728,9 +702,6 @@ Fetches all groups from the database and attaches all linked clients.
 
 #### `delete_group_by_uuid`
 
-**Type:** `Function`  
-
-  
 Deletes a group by its UUID.  
 
 **Arguments:**  
@@ -742,9 +713,6 @@ Deletes a group by its UUID.
 ---
 
 #### `create_group`
-
-**Type:** `Function`  
-
   
 Creates a new group and assigns clients to it.  
 
@@ -762,9 +730,6 @@ Creates a new group and assigns clients to it.
 
 #### `update_user_groups`
 
-**Type:** `Function`  
-
-  
 Updates the set of groups a client belongs to by calculating differences between old and new group memberships.  
 
 **Arguments:**  
@@ -776,9 +741,6 @@ Updates the set of groups a client belongs to by calculating differences between
 
 #### `join_user_to_group`
 
-**Type:** `Function`  
-
-  
 Adds a client to a group.  
 
 **Arguments:**  
@@ -792,9 +754,6 @@ Adds a client to a group.
 
 #### `remove_user_from_group`
 
-**Type:** `Function`  
-
-  
 Removes a client from a group.  
 
 **Arguments:**  
@@ -808,9 +767,6 @@ Removes a client from a group.
 
 #### `get_role_by_field`
 
-**Type:** `Function`  
-
-  
 Fetches a role by a specified field and attaches all associated administrators.  
 
 **Arguments:**  
@@ -824,9 +780,6 @@ Fetches a role by a specified field and attaches all associated administrators.
 
 #### `get_role_by_name`
 
-**Type:** `Function`  
-
-  
 Fetches a role by its **name**.  
 
 **Arguments:**  
@@ -839,9 +792,6 @@ Fetches a role by its **name**.
 
 #### `get_role_by_uuid`
 
-**Type:** `Function`  
-
-  
 Fetches a role by its **UUID**.  
 
 **Arguments:**  
@@ -854,9 +804,6 @@ Fetches a role by its **UUID**.
 
 #### `get_all_roles`
 
-**Type:** `Function`  
-
-  
 Fetches all roles and attaches administrators assigned to each role.  
 
 **Returns:**  
@@ -865,10 +812,7 @@ Fetches all roles and attaches administrators assigned to each role.
 ---
 
 #### `verify_role_integrity`
-
-**Type:** `Function`  
-
-  
+ 
 Verifies that all assigned roles together cover the full set of system permissions.  
 
 **Arguments:**  
@@ -881,9 +825,6 @@ Verifies that all assigned roles together cover the full set of system permissio
 
 #### `grant_role_to_user`
 
-**Type:** `Function`  
-
-  
 Grants a role to an administrator user if the logged-in user has sufficient permissions.  
 
 **Arguments:**  
@@ -899,9 +840,6 @@ Grants a role to an administrator user if the logged-in user has sufficient perm
 
 #### `revoke_role_from_user`
 
-**Type:** `Function`  
-
-  
 Revokes a role from an administrator user, ensuring that permission integrity is maintained.  
 
 **Arguments:**  
@@ -917,9 +855,6 @@ Revokes a role from an administrator user, ensuring that permission integrity is
 
 #### `update_user_roles`
 
-**Type:** `Function`  
-
-  
 Updates a user’s assigned roles, adding new roles and removing old ones as necessary. This function grants and revokes roles one at a time to ensure that permission integrity is maintained 
 
 **Arguments:**  
@@ -989,7 +924,6 @@ Represents a pair of JWT tokens (access and refresh) issued for a user.
 </summary>
 
 #### `validate_user_token`
-
   
 Validates a user token to ensure it matches the expected type and is not expired.
 
