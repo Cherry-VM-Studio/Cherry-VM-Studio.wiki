@@ -48,7 +48,7 @@ It is recommended to avoid importing entire modules to prevent circular import i
 <br/><br/>
 # Documentation
 
-<details>
+<details open>
 <summary>
 
 ## Users Module
@@ -57,7 +57,7 @@ _This module is responsible for retrieving and managing user data._
 
 </summary>
 
-<details>
+<details open>
 <summary>
 
 ### Models
@@ -375,7 +375,7 @@ Represents filter parameters for querying users.
 
 </summary>
 
-<details>
+<details open>
 <summary>
 
 ### Functions
@@ -970,7 +970,7 @@ Updates a user’s assigned roles, adding new roles and removing old ones as nec
 ---
 </details>
 </details>
-<details>
+<details open>
 <summary>
 
 ## Authentication Module
@@ -979,7 +979,7 @@ _This module is responsible for providing authentication to the application. It 
 
 </summary>
 
-<details>
+<details open>
 <summary>
 
 ### Models
@@ -1026,7 +1026,7 @@ Represents a pair of JWT tokens (access and refresh) issued for a user.
 
 </details>
 
-<details>
+<details open>
 <summary>
 
 ### Functions
@@ -1243,7 +1243,7 @@ Determines whether a JWT payload is a refresh token.
 
 </details>
 
-<details>
+<details open>
 <summary>
 
 ### Dependency Annotations
