@@ -65,11 +65,9 @@ _This module is responsible for retrieving and managing user data._
 </summary>
 
 #### `AccountTypes`
+Represents possible account types in the system.
 
 **Type:**  `Literal`
-
-**Description:**  
-Represents possible account types in the system.
 
 **Values:**  
 - `"administrative"` – Administrative account.  
@@ -78,11 +76,9 @@ Represents possible account types in the system.
 ---
 
 #### `GroupInDB`
+Represents a group stored in the database.
 
 **Type:**  `Pydantic Model`
-
-**Description:**  
-Represents a group stored in the database.
 
 **Fields:**  
 - `uuid: UUID` – Unique identifier of the group.  
@@ -91,11 +87,9 @@ Represents a group stored in the database.
 ---
 
 #### `RoleInDB`
+Represents a role stored in the database.
 
 **Type:**  `Pydantic Model`
-
-**Description:**  
-Represents a role stored in the database.
 
 **Fields:**  
 - `uuid: UUID` – Unique identifier of the role.  
@@ -105,11 +99,9 @@ Represents a role stored in the database.
 ---
 
 #### `AdministratorInDB`
+Represents an administrator account stored in the database.
 
 **Type:**  `Pydantic Model`
-
-**Description:**  
-Represents an administrator account stored in the database.
 
 **Fields:**  
 - `uuid: UUID` – Unique identifier of the administrator.  
@@ -125,11 +117,9 @@ Represents an administrator account stored in the database.
 ---
 
 #### `ClientInDB`
+Represents a client account stored in the database.
 
 **Type:**  `Pydantic Model`
-
-**Description:**  
-Represents a client account stored in the database.
 
 **Fields:**  
 - `uuid: UUID` – Unique identifier of the client.  
@@ -145,11 +135,9 @@ Represents a client account stored in the database.
 ---
 
 #### `AdministratorsRoles`
+Represents the database relation between administrators and their roles.
 
 **Type:**  `Pydantic Model`
-
-**Description:**  
-Represents the database relation between administrators and their roles.
 
 **Fields:**  
 - `administrator_uuid: UUID` – Identifier of the administrator.  
@@ -158,11 +146,9 @@ Represents the database relation between administrators and their roles.
 ---
 
 #### `ClientsGroups`
+Represents the database relation between clients and their groups.
 
 **Type:**  `Pydantic Model`
-
-**Description:**  
-Represents the database relation between clients and their groups.
 
 **Fields:**  
 - `client_uuid: UUID` – Identifier of the client.  
@@ -171,11 +157,9 @@ Represents the database relation between clients and their groups.
 ---
 
 #### `AnyUserInDB`
+Represents any user type stored in the database.  
 
 **Type:**  `Union`
-
-**Description:**  
-Represents any user type stored in the database.  
 
 **Possible Values:**  
 - `AdministratorInDB` [<sub>(ref)&nbsp;</sub>](#administratorindb)  
@@ -184,11 +168,9 @@ Represents any user type stored in the database.
 ---
 
 #### `Group`
-
-**Type:**  `Pydantic Model`
-
-**Description:**  
 API response model extending `GroupInDB` [<sub>(ref)&nbsp;</sub>](#groupindb) with associated users.
+
+**Type:**  `Pydantic Model`  
 
 **Fields:**  
 - `uuid: UUID` – Group ID.  
@@ -198,11 +180,9 @@ API response model extending `GroupInDB` [<sub>(ref)&nbsp;</sub>](#groupindb) wi
 ---
 
 #### `Role`
+API response model extending `RoleInDB` [<sub>(ref)&nbsp;</sub>](#roleindb) with associated administrators.
 
 **Type:**  `Pydantic Model`
-
-**Description:**  
-API response model extending `RoleInDB` [<sub>(ref)&nbsp;</sub>](#roleindb) with associated administrators.
 
 **Fields:**  
 - `uuid: UUID` – Role ID.  
@@ -213,11 +193,9 @@ API response model extending `RoleInDB` [<sub>(ref)&nbsp;</sub>](#roleindb) with
 ---
 
 #### `Administrator`
+API response model extending `AdministratorInDB` [<sub>(ref)&nbsp;</sub>](#administratorindb) with additional fields for account type, roles, and permissions.
 
 **Type:**  `Pydantic Model`
-
-**Description:**  
-API response model extending `AdministratorInDB` [<sub>(ref)&nbsp;</sub>](#administratorindb) with additional fields for account type, roles, and permissions.
 
 **Fields:**  
 - `uuid: UUID` – Unique identifier of the administrator.  
@@ -236,11 +214,9 @@ API response model extending `AdministratorInDB` [<sub>(ref)&nbsp;</sub>](#admin
 ---
 
 #### `Client`
+API response model extending `ClientInDB` [<sub>(ref)&nbsp;</sub>](#clientindb) with account type and groups.
 
 **Type:**  `Pydantic Model`
-
-**Description:**  
-API response model extending `ClientInDB` [<sub>(ref)&nbsp;</sub>](#clientindb) with account type and groups.
 
 **Fields:**  
 - `uuid: UUID` – Unique identifier of the client.  
@@ -258,11 +234,9 @@ API response model extending `ClientInDB` [<sub>(ref)&nbsp;</sub>](#clientindb) 
 ---
 
 #### `AnyUser`
+Represents any user type in API responses.  
 
 **Type:**  `Union`
-
-**Description:**  
-Represents any user type in API responses.  
 
 **Possible Values:**  
 - `Administrator` [<sub>(ref)&nbsp;</sub>](#administrator)  
@@ -271,11 +245,9 @@ Represents any user type in API responses.
 ---
 
 #### `CreatedGroup`
+Request model for creating a new group. Extends `Group` [<sub>(ref)&nbsp;</sub>](#group) and auto-generates a UUID on initialization.
 
 **Type:**  `Pydantic Model`
-
-**Description:**  
-Request model for creating a new group. Extends `Group` [<sub>(ref)&nbsp;</sub>](#group) and auto-generates a UUID on initialization.
 
 **Fields:**  
 - `uuid: UUID | None` – Auto-generated UUID even if one was provided.  
@@ -285,11 +257,9 @@ Request model for creating a new group. Extends `Group` [<sub>(ref)&nbsp;</sub>]
 ---
 
 #### `CreateAdministratorForm`
+Request model for creating a new administrator. Extends `Administrator` [<sub>(ref)&nbsp;</sub>](#administrator) and auto-generates a UUID on initialization.
 
 **Type:**  `Pydantic Model`
-
-**Description:**  
-Request model for creating a new administrator. Extends `Administrator` [<sub>(ref)&nbsp;</sub>](#administrator) and auto-generates a UUID on initialization.
 
 **Fields:**  
 - `uuid: UUID | None` – Auto-generated UUID even if one was provided.  
@@ -306,11 +276,9 @@ Request model for creating a new administrator. Extends `Administrator` [<sub>(r
 ---
 
 #### `CreateClientForm`
+Request model for creating a new client. Extends `Client` [<sub>(ref)&nbsp;</sub>](#client) and auto-generates a UUID on initialization.
 
 **Type:**  `Pydantic Model`
-
-**Description:**  
-Request model for creating a new client. Extends `Client` [<sub>(ref)&nbsp;</sub>](#client) and auto-generates a UUID on initialization.
 
 **Fields:**  
 - `uuid: UUID | None` – Auto-generated UUID even if one was provided.  
@@ -328,11 +296,9 @@ Request model for creating a new client. Extends `Client` [<sub>(ref)&nbsp;</sub
 ---
 
 #### `CreateUserForm`
+Represents any valid form for creating a user.  
 
 **Type:**  `Union`
-
-**Description:**  
-Represents any valid form for creating a user.  
 
 **Possible Values:**  
 - `CreateAdministratorForm` [<sub>(ref)&nbsp;</sub>](#createadministratorform)  
@@ -341,11 +307,9 @@ Represents any valid form for creating a user.
 ---
 
 #### `ModifyUserForm`
+Request model for modifying user details.
 
 **Type:**  `Pydantic Model`
-
-**Description:**  
-Request model for modifying user details.
 
 **Fields:**  
 - `username: str | None` – New username.  
@@ -358,11 +322,9 @@ Request model for modifying user details.
 ---
 
 #### `Filters`
+Represents filter parameters for querying users.
 
 **Type:**  `Pydantic Model`
-
-**Description:**  
-Represents filter parameters for querying users.
 
 **Fields:**  
 - `account_type: AccountTypes` [<sub>(ref)&nbsp;</sub>](#accounttypes) `| None` – Filter by account type.  
@@ -384,7 +346,7 @@ Represents filter parameters for querying users.
 
 #### `is_admin`
 
-**Description:**  
+  
 Checks whether a given user has an administrator account type.
 
 **Arguments:**  
@@ -397,7 +359,7 @@ Checks whether a given user has an administrator account type.
 
 #### `is_client`
 
-**Description:**  
+  
 Checks whether a given user has a client account type.
 
 **Arguments:**  
@@ -410,7 +372,7 @@ Checks whether a given user has a client account type.
 
 #### `has_permissions`
 
-**Description:**  
+  
 Determines whether a user has all permissions specified by a given mask.  
 Uses bitwise OR to validate against the user’s permissions.
 It is recommended to use the [verify_permissions](#verify_permissions) function instead, unless you need to implement custom behavior when permissions are missing.".
@@ -426,7 +388,7 @@ It is recommended to use the [verify_permissions](#verify_permissions) function 
 
 #### `verify_permissions`
 
-**Description:**  
+  
 Validates that a user has the required permissions.  
 Raises an exception if not.
 
@@ -444,7 +406,7 @@ Raises an exception if not.
 
 #### `verify_can_manage_user`
 
-**Description:**  
+  
 Checks whether the current user has permission to manage another user.  
 A user can always manage themselves.  
 Managing other users requires elevated permissions depending on the target’s account type.
@@ -463,7 +425,7 @@ Managing other users requires elevated permissions depending on the target’s a
 
 #### `verify_can_change_password`
 
-**Description:**  
+  
 Checks whether the current user has permission to change another user’s password.  
 A user can always change their own password.  
 Changing other users’ passwords requires elevated permissions depending on the target’s account type.
@@ -482,7 +444,7 @@ Changing other users’ passwords requires elevated permissions depending on the
 
 #### `verify_permission_integrity`
 
-**Description:**  
+  
 Ensures that the combined permissions of all assigned roles add up to the full permission set.  
 This is used to verify the integrity of assigned roles against the system’s maximum possible permissions.
 
@@ -496,7 +458,6 @@ This is used to verify the integrity of assigned roles against the system’s ma
 
 #### `get_parent_table`
 
-**Description:**
 Returns the database table name (`administrators` or `clients`) corresponding to the given user’s account type.
 
 **Arguments:**  
@@ -509,7 +470,7 @@ Returns the database table name (`administrators` or `clients`) corresponding to
 
 #### `get_administrators`
 
-**Description:**  
+  
 Fetches all administrators from the database, attaching their associated roles and computing permissions.
 
 **Returns:**  
@@ -519,7 +480,7 @@ Fetches all administrators from the database, attaching their associated roles a
 
 #### `get_clients`
 
-**Description:**  
+  
 Fetches all clients from the database, attaching their associated groups.
 
 **Returns:**  
@@ -529,7 +490,7 @@ Fetches all clients from the database, attaching their associated groups.
 
 #### `get_all_users`
 
-**Description:**  
+  
 Fetches all users (administrators and clients) from the database.
 
 **Returns:**  
@@ -539,7 +500,7 @@ Fetches all users (administrators and clients) from the database.
 
 #### `get_administrator_by_field`
 
-**Description:**  
+  
 Retrieves an administrator from the database by a specific field and attaches their roles and permissions.
 
 **Arguments:**  
@@ -553,7 +514,7 @@ Retrieves an administrator from the database by a specific field and attaches th
 
 #### `get_client_by_field`
 
-**Description:**  
+  
 Retrieves a client from the database by a specific field and attaches their groups.
 
 **Arguments:**  
@@ -567,7 +528,7 @@ Retrieves a client from the database by a specific field and attaches their grou
 
 #### `get_user_by_field`
 
-**Description:**  
+  
 Retrieves any user (administrator or client) by a specific field.
 
 **Arguments:**  
@@ -581,7 +542,7 @@ Retrieves any user (administrator or client) by a specific field.
 
 #### `get_user_by_username`
 
-**Description:**  
+  
 Retrieves a user by their username.
 
 **Arguments:**  
@@ -594,7 +555,7 @@ Retrieves a user by their username.
 
 #### `get_user_by_email`
 
-**Description:**  
+  
 Retrieves a user by their email.
 
 **Arguments:**  
@@ -607,7 +568,7 @@ Retrieves a user by their email.
 
 #### `get_user_by_uuid`
 
-**Description:**  
+  
 Retrieves a user by their UUID.
 
 **Arguments:**  
@@ -620,7 +581,7 @@ Retrieves a user by their UUID.
 
 #### `get_filtered_users`
 
-**Description:**  
+  
 Fetches users (administrators and/or clients) filtered by role, group, or account type.
 
 **Arguments:**  
@@ -633,7 +594,7 @@ Fetches users (administrators and/or clients) filtered by role, group, or accoun
 
 #### `delete_user_by_uuid`
 
-**Description:**  
+  
 Deletes a user (administrator or client) by UUID.  
 Ensures administrator role integrity is preserved before committing.
 
@@ -650,7 +611,7 @@ Ensures administrator role integrity is preserved before committing.
 
 #### `create_user`
 
-**Description:**  
+  
 Creates a new user (administrator or client), inserting them into the database with hashed password and assigned roles/groups.
 
 **Arguments:**  
@@ -663,7 +624,7 @@ Creates a new user (administrator or client), inserting them into the database w
 
 #### `modify_user`
 
-**Description:**  
+  
 Modifies an existing user’s data (username, email, name, surname, roles, or groups).  
 Ensures proper updates for administrators and clients.
 
@@ -679,7 +640,7 @@ Ensures proper updates for administrators and clients.
 
 #### `change_user_password`
 
-**Description:**  
+  
 Changes the password of a user, ensuring it meets complexity requirements.
 
 **Arguments:**  
@@ -696,7 +657,7 @@ Changes the password of a user, ensuring it meets complexity requirements.
 
 #### `update_user_last_active`
 
-**Description:**  
+  
 Updates the `last_active` timestamp of a user to the current time.
 
 **Arguments:**  
@@ -711,7 +672,7 @@ Updates the `last_active` timestamp of a user to the current time.
 
 **Type:** `Function`  
 
-**Description:**  
+  
 Fetches a group by a given field (e.g., `uuid`, `name`) and attaches its related users.  
 
 **Arguments:**  
@@ -727,7 +688,7 @@ Fetches a group by a given field (e.g., `uuid`, `name`) and attaches its related
 
 **Type:** `Function`  
 
-**Description:**  
+  
 Fetches a group by its **name**.  
 
 **Arguments:**  
@@ -742,7 +703,7 @@ Fetches a group by its **name**.
 
 **Type:** `Function`  
 
-**Description:**  
+  
 Fetches a group by its **UUID**.  
 
 **Arguments:**  
@@ -757,7 +718,7 @@ Fetches a group by its **UUID**.
 
 **Type:** `Function`  
 
-**Description:**  
+  
 Fetches all groups from the database and attaches all linked clients.  
 
 **Returns:**  
@@ -769,7 +730,7 @@ Fetches all groups from the database and attaches all linked clients.
 
 **Type:** `Function`  
 
-**Description:**  
+  
 Deletes a group by its UUID.  
 
 **Arguments:**  
@@ -784,7 +745,7 @@ Deletes a group by its UUID.
 
 **Type:** `Function`  
 
-**Description:**  
+  
 Creates a new group and assigns clients to it.  
 
 **Arguments:**  
@@ -803,7 +764,7 @@ Creates a new group and assigns clients to it.
 
 **Type:** `Function`  
 
-**Description:**  
+  
 Updates the set of groups a client belongs to by calculating differences between old and new group memberships.  
 
 **Arguments:**  
@@ -817,7 +778,7 @@ Updates the set of groups a client belongs to by calculating differences between
 
 **Type:** `Function`  
 
-**Description:**  
+  
 Adds a client to a group.  
 
 **Arguments:**  
@@ -833,7 +794,7 @@ Adds a client to a group.
 
 **Type:** `Function`  
 
-**Description:**  
+  
 Removes a client from a group.  
 
 **Arguments:**  
@@ -849,7 +810,7 @@ Removes a client from a group.
 
 **Type:** `Function`  
 
-**Description:**  
+  
 Fetches a role by a specified field and attaches all associated administrators.  
 
 **Arguments:**  
@@ -865,7 +826,7 @@ Fetches a role by a specified field and attaches all associated administrators.
 
 **Type:** `Function`  
 
-**Description:**  
+  
 Fetches a role by its **name**.  
 
 **Arguments:**  
@@ -880,7 +841,7 @@ Fetches a role by its **name**.
 
 **Type:** `Function`  
 
-**Description:**  
+  
 Fetches a role by its **UUID**.  
 
 **Arguments:**  
@@ -895,7 +856,7 @@ Fetches a role by its **UUID**.
 
 **Type:** `Function`  
 
-**Description:**  
+  
 Fetches all roles and attaches administrators assigned to each role.  
 
 **Returns:**  
@@ -907,7 +868,7 @@ Fetches all roles and attaches administrators assigned to each role.
 
 **Type:** `Function`  
 
-**Description:**  
+  
 Verifies that all assigned roles together cover the full set of system permissions.  
 
 **Arguments:**  
@@ -922,7 +883,7 @@ Verifies that all assigned roles together cover the full set of system permissio
 
 **Type:** `Function`  
 
-**Description:**  
+  
 Grants a role to an administrator user if the logged-in user has sufficient permissions.  
 
 **Arguments:**  
@@ -940,7 +901,7 @@ Grants a role to an administrator user if the logged-in user has sufficient perm
 
 **Type:** `Function`  
 
-**Description:**  
+  
 Revokes a role from an administrator user, ensuring that permission integrity is maintained.  
 
 **Arguments:**  
@@ -958,7 +919,7 @@ Revokes a role from an administrator user, ensuring that permission integrity is
 
 **Type:** `Function`  
 
-**Description:**  
+  
 Updates a user’s assigned roles, adding new roles and removing old ones as necessary. This function grants and revokes roles one at a time to ensure that permission integrity is maintained 
 
 **Arguments:**  
@@ -987,11 +948,9 @@ _This module is responsible for providing authentication to the application. It 
 </summary>
 
 #### `Token`
+Represents a JWT token string retrieved from an OAuth2 password bearer scheme. Used as a dependency in FastAPI routes to automatically extract the token from requests.
 
 **Type:**  `Type Alias / Dependency`
-
-**Description:**  
-Represents a JWT token string retrieved from an OAuth2 password bearer scheme. Used as a dependency in FastAPI routes to automatically extract the token from requests.
 
 **Type Details:**  
 - `str` – The token string extracted from the request header using `Depends(oauth2_scheme)`.
@@ -999,11 +958,9 @@ Represents a JWT token string retrieved from an OAuth2 password bearer scheme. U
 ---
 
 #### `TokenTypes`
+Specifies the type of token.
 
 **Type:**  `Literal`
-
-**Description:**  
-Specifies the type of token.
 
 **Values:**  
 - `'access'` – Represents an access token.  
@@ -1012,11 +969,9 @@ Specifies the type of token.
 ---
 
 #### `Tokens`
+Represents a pair of JWT tokens (access and refresh) issued for a user.
 
 **Type:**  `Pydantic Model`
-
-**Description:**  
-Represents a pair of JWT tokens (access and refresh) issued for a user.
 
 **Fields:**  
 - `access_token: Token` [<sub>(ref)&nbsp;</sub>](#token) – The access token string.  
@@ -1035,7 +990,7 @@ Represents a pair of JWT tokens (access and refresh) issued for a user.
 
 #### `validate_user_token`
 
-**Description:**  
+  
 Validates a user token to ensure it matches the expected type and is not expired.
 
 **Arguments:**  
@@ -1053,7 +1008,7 @@ Validates a user token to ensure it matches the expected type and is not expired
 
 #### `authenticate_user`
 
-**Description:**  
+  
 Authenticates a user by verifying their username and password.
 
 **Arguments:**  
@@ -1068,7 +1023,7 @@ Authenticates a user by verifying their username and password.
 
 #### `get_authenticated_user`
 
-**Description:**  
+  
 Retrieves the authenticated user from an access token.
 
 **Arguments:**  
@@ -1085,7 +1040,7 @@ Retrieves the authenticated user from an access token.
 
 #### `get_authenticated_administrator`
 
-**Description:**  
+  
 Retrieves the authenticated administrator from an access token and ensures the user has administrative privileges.
 
 **Arguments:**  
@@ -1103,7 +1058,7 @@ Retrieves the authenticated administrator from an access token and ensures the u
 
 #### `get_user_from_refresh_token`
 
-**Description:**  
+  
 Retrieves the authenticated user from a refresh token.
 
 **Arguments:**  
@@ -1120,7 +1075,7 @@ Retrieves the authenticated user from a refresh token.
 
 #### `verify_password`
 
-**Description:**  
+  
 Verifies whether a plain-text password matches a hashed password.
 
 **Arguments:**  
@@ -1134,7 +1089,7 @@ Verifies whether a plain-text password matches a hashed password.
 
 #### `hash_password`
 
-**Description:**  
+  
 Hashes a plain-text password using the configured password hashing context.
 
 **Arguments:**  
@@ -1147,7 +1102,7 @@ Hashes a plain-text password using the configured password hashing context.
 
 #### `create_token`
 
-**Description:**  
+  
 Creates a JWT token of the specified type with the given payload and expiration time.
 
 **Arguments:**  
@@ -1162,7 +1117,7 @@ Creates a JWT token of the specified type with the given payload and expiration 
 
 #### `create_access_token`
 
-**Description:**  
+  
 Creates an access token with the given payload and expiration time.
 
 **Arguments:**  
@@ -1176,7 +1131,7 @@ Creates an access token with the given payload and expiration time.
 
 #### `create_refresh_token`
 
-**Description:**  
+  
 Creates a refresh token with the given payload and expiration time.
 
 **Arguments:**  
@@ -1190,7 +1145,7 @@ Creates a refresh token with the given payload and expiration time.
 
 #### `get_user_tokens`
 
-**Description:**  
+  
 Generates both access and refresh tokens for a given user.
 
 **Arguments:**  
@@ -1203,7 +1158,7 @@ Generates both access and refresh tokens for a given user.
 
 #### `is_token_of_type`
 
-**Description:**  
+  
 Checks whether a JWT payload corresponds to a specific token type.
 
 **Arguments:**  
@@ -1217,7 +1172,7 @@ Checks whether a JWT payload corresponds to a specific token type.
 
 #### `is_access_token`
 
-**Description:**  
+  
 Determines whether a JWT payload is an access token.
 
 **Arguments:**  
@@ -1230,7 +1185,7 @@ Determines whether a JWT payload is an access token.
 
 #### `is_refresh_token`
 
-**Description:**  
+  
 Determines whether a JWT payload is a refresh token.
 
 **Arguments:**  
@@ -1254,7 +1209,7 @@ Determines whether a JWT payload is a refresh token.
 
 **Type:**  `Annotated Type`
 
-**Description:**  
+  
 Dependency annotation for FastAPI routes that require administrator authentication.
 
 **Returns:**  
@@ -1269,7 +1224,7 @@ Dependency annotation for FastAPI routes that require administrator authenticati
 
 **Type:**  `Annotated Type`
 
-**Description:**  
+  
 Dependency annotation for FastAPI routes that require user authentication.
 
 **Returns:**  
@@ -1284,7 +1239,7 @@ Dependency annotation for FastAPI routes that require user authentication.
 
 **Type:**  `Annotated Type`
 
-**Description:**  
+  
 Dependency annotation for FastAPI routes that require a valid refresh token.
 
 **Returns:**  
