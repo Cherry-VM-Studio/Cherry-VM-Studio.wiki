@@ -5,7 +5,12 @@ Cherry API is a core component of the CVMS Stack, serving as an intermediate lay
 - [Structure](#Structure)
 - [Documentation](#Documentation)
    - [Users Module](#Users-Module)
+       - [Models](#models-1)
+       - [Functions](#functions-1)
    - [Authentication Module](#Authentication-Module)
+       - [Models](#models-2)
+       - [Functions](#functions-2)
+       - [Dependency Annotations](#dependency-annotations)
 <br/><br/>
 # Technologies
 Cherry API is primarily built using functional Python, with certain modules following an object-oriented approach. Pydantic is used for defining data models and documenting variable types.<br/><br/>
