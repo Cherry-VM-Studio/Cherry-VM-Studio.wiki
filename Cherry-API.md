@@ -1,15 +1,15 @@
 Cherry API is a core component of the CVMS Stack, serving as an intermediate layer that bridges the frontend with low-level backend solutions. It provides the web application with HTML and WebSocket endpoints, enabling secure and streamlined data transfer.
 <br/><br/>
 # Table of Contents
-- [Technologies used](#Technologies)
-- [Structure](#Structure)
-- [Documentation](#Documentation)
+- \[`Technologies used`\](#Technologies)
+- \[`Structure`\](#Structure)
+- \[`Documentation`\](#Documentation)
 <br/><br/>
 # Technologies
 Cherry API is primarily built using functional Python, with certain modules following an object-oriented approach. Pydantic is used for defining data models and documenting variable types.<br/><br/>
 The core of the API is built upon the FastAPI Library. Its other main dependencies include, but are not limited to:
 - Libvirt Virtualization API - enabling direct interaction with virtual machines.
-- Psycopg - responsible for connecting with the [CVMS' PostgreSQL Database](PostgreSQL-Database).
+- Psycopg - responsible for connecting with the \[`CVMS' PostgreSQL Database`\](PostgreSQL-Database).
 <br/><br/>
 # Structure
 <img width="400" height="560" alt="Modules hierarchy diagram" align="right" src="https://github.com/user-attachments/assets/0e33f6ee-bd10-4629-adbf-d50e5cca37a5" />
@@ -163,8 +163,8 @@ Represents the database relation between clients and their groups.
 Represents any user type stored in the database.  
 
 **Possible Values:**  
-- [AdministratorInDB](#AdministratorInDB)  
-- [ClientInDB](#ClientInDB)
+- \[`AdministratorInDB`\](#AdministratorInDB)  
+- \[`ClientInDB`\](#ClientInDB)
 
 ---
 
@@ -173,12 +173,12 @@ Represents any user type stored in the database.
 **Type:**  `Pydantic Model`
 
 **Description:**  
-API response model extending [GroupInDB](#GroupInDB) with associated users.
+API response model extending \[`GroupInDB`\](#GroupInDB) with associated users.
 
 **Fields:**  
 - `uuid: UUID` – Group ID.  
 - `name: str` – Group name.  
-- `users: list[[ClientInDB](#ClientInDB)]` – Users in the group.
+- `users: list\[`\[`ClientInDB`\](#ClientInDB)`\]` – Users in the group.
 
 ---
 
@@ -187,13 +187,13 @@ API response model extending [GroupInDB](#GroupInDB) with associated users.
 **Type:**  `Pydantic Model`
 
 **Description:**  
-API response model extending [RoleInDB](#RoleInDB) with associated administrators.
+API response model extending \[`RoleInDB`\](#RoleInDB) with associated administrators.
 
 **Fields:**  
 - `uuid: UUID` – Role ID.  
 - `name: str` – Role name.  
 - `permissions: int` – Permission level.  
-- `users: list[[AdministratorInDB](#AdministratorInDB)]` – Administrators with this role.
+- `users: list\[`\[`AdministratorInDB`\](#AdministratorInDB)`\]` – Administrators with this role.
 
 ---
 
@@ -202,7 +202,7 @@ API response model extending [RoleInDB](#RoleInDB) with associated administrator
 **Type:**  `Pydantic Model`
 
 **Description:**  
-API response model extending [AdministratorInDB](#AdministratorInDB) with additional fields for account type, roles, and permissions.
+API response model extending \[`AdministratorInDB`\](#AdministratorInDB) with additional fields for account type, roles, and permissions.
 
 **Fields:**  
 - `uuid: UUID` – Unique identifier of the administrator.  
@@ -214,8 +214,8 @@ API response model extending [AdministratorInDB](#AdministratorInDB) with additi
 - `creation_date: date` – Date of account creation. Defaults to today.  
 - `last_active: datetime | None` – Last login timestamp.  
 - `disabled: bool` – Whether the account is disabled. Defaults to `False`.
-- `account_type: Literal["administrative"]` – Always `"administrative"`.  
-- `roles: list[[RoleInDB](#RoleInDB)]` – Roles assigned to the administrator.  
+- `account_type: Literal\[`"administrative"`\]` – Always `"administrative"`.  
+- `roles: list\[`\[`RoleInDB`\](#RoleInDB)`\]` – Roles assigned to the administrator.  
 - `permissions: int` – Permission level.  
 
 ---
@@ -225,7 +225,7 @@ API response model extending [AdministratorInDB](#AdministratorInDB) with additi
 **Type:**  `Pydantic Model`
 
 **Description:**  
-API response model extending [ClientInDB](#ClientInDB) with account type and groups.
+API response model extending \[`ClientInDB`\](#ClientInDB) with account type and groups.
 
 **Fields:**  
 - `uuid: UUID` – Unique identifier of the client.  
@@ -237,8 +237,8 @@ API response model extending [ClientInDB](#ClientInDB) with account type and gro
 - `creation_date: date` – Date of account creation. Defaults to today.  
 - `last_active: datetime | None` – Last login timestamp.  
 - `disabled: bool` – Whether the account is disabled. Defaults to `False`. 
-- `account_type: Literal["client"]` – Always `"client"`.  
-- `groups: list[[GroupInDB](#GroupInDB)]` – Groups the client belongs to.  
+- `account_type: Literal\[`"client"`\]` – Always `"client"`.  
+- `groups: list\[`\[`GroupInDB`\](#GroupInDB)`\]` – Groups the client belongs to.  
 
 ---
 
@@ -250,8 +250,8 @@ API response model extending [ClientInDB](#ClientInDB) with account type and gro
 Represents any user type in API responses.  
 
 **Possible Values:**  
-- [Administrator](#Administrator)  
-- [Client](#Client)
+- \[`Administrator`\](#Administrator)  
+- \[`Client`\](#Client)
 
 ---
 
@@ -260,12 +260,12 @@ Represents any user type in API responses.
 **Type:**  `Pydantic Model`
 
 **Description:**  
-Request model for creating a new group. Extends [Group](#Group) and auto-generates a UUID on initialization.
+Request model for creating a new group. Extends \[`Group`\](#Group) and auto-generates a UUID on initialization.
 
 **Fields:**  
 - `uuid: UUID | None` – Auto-generated UUID even if one was provided.  
 - `name: str` – Group name.  
-- `users: list[UUID]` – UUIDs of users in the group.
+- `users: list\[`UUID`\]` – UUIDs of users in the group.
 
 ---
 
@@ -274,7 +274,7 @@ Request model for creating a new group. Extends [Group](#Group) and auto-generat
 **Type:**  `Pydantic Model`
 
 **Description:**  
-Request model for creating a new administrator. Extends [Administrator](#Administrator) and auto-generates a UUID on initialization.
+Request model for creating a new administrator. Extends \[`Administrator`\](#Administrator) and auto-generates a UUID on initialization.
 
 **Fields:**  
 - `uuid: UUID | None` – Auto-generated UUID even if one was provided.
@@ -286,7 +286,7 @@ Request model for creating a new administrator. Extends [Administrator](#Adminis
 - `creation_date: date` – Date of account creation. Defaults to today.  
 - `last_active: datetime | None` – Last login timestamp.  
 - `disabled: bool` – Whether the account is disabled. Defaults to `False`.
-- `roles: list[UUID]` – UUIDs of assigned roles.  
+- `roles: list\[`UUID`\]` – UUIDs of assigned roles.  
 
 ---
 
@@ -295,7 +295,7 @@ Request model for creating a new administrator. Extends [Administrator](#Adminis
 **Type:**  `Pydantic Model`
 
 **Description:**  
-Request model for creating a new client. Extends [Client](#Client) and auto-generates a UUID on initialization.
+Request model for creating a new client. Extends \[`Client`\](#Client) and auto-generates a UUID on initialization.
 
 **Fields:**  
 - `uuid: UUID | None` – Auto-generated UUID even if one was provided.
@@ -307,8 +307,8 @@ Request model for creating a new client. Extends [Client](#Client) and auto-gene
 - `creation_date: date` – Date of account creation. Defaults to today.  
 - `last_active: datetime | None` – Last login timestamp.  
 - `disabled: bool` – Whether the account is disabled. Defaults to `False`.
-- `groups: list[UUID]` – UUIDs of assigned groups.  
-- Other inherited fields from [Client](#Client).
+- `groups: list\[`UUID`\]` – UUIDs of assigned groups.  
+- Other inherited fields from \[`Client`\](#Client).
 
 ---
 
@@ -320,8 +320,8 @@ Request model for creating a new client. Extends [Client](#Client) and auto-gene
 Represents any valid form for creating a user.  
 
 **Possible Values:**  
-- [CreateAdministratorForm](#CreateAdministratorForm)  
-- [CreateClientForm](#CreateClientForm)
+- \[`CreateAdministratorForm`\](#CreateAdministratorForm)  
+- \[`CreateClientForm`\](#CreateClientForm)
 
 ---
 
@@ -337,8 +337,8 @@ Request model for modifying user details.
 - `email: str | None` – New email.  
 - `name: str | None` – New first name.  
 - `surname: str | None` – New surname.  
-- `roles: list[UUID] | None` – New roles for administrator users.  
-- `groups: list[UUID] | None` – New groups for client users.
+- `roles: list\[`UUID`\] | None` – New roles for administrator users.  
+- `groups: list\[`UUID`\] | None` – New groups for client users.
 
 ---
 
@@ -350,7 +350,7 @@ Request model for modifying user details.
 Represents filter parameters for querying users.
 
 **Fields:**  
-- `account_type: [AccountTypes](#AccountTypes) | None` – Filter by account type.  
+- `account_type: \[`AccountTypes`\](#AccountTypes) | None` – Filter by account type.  
 - `group: UUID | None` – Filter by group ID.  
 - `role: UUID | None` – Filter by role ID.
 
@@ -394,8 +394,8 @@ Specifies the type of token.
 Represents a pair of JWT tokens (access and refresh) issued for a user.
 
 **Fields:**  
-- `access_token: [Token](#Token)` – The access token string.  
-- `refresh_token: [Token](#Token)` – The refresh token string.
+- `access_token: \[`Token`\](#Token)` – The access token string.  
+- `refresh_token: \[`Token`\](#Token)` – The refresh token string.
 
 ---
 
@@ -407,11 +407,11 @@ Represents a pair of JWT tokens (access and refresh) issued for a user.
 Validates a user token to ensure it matches the expected type and is not expired.
 
 **Arguments:**  
-- `token: [Token](#Token)` – The token object to validate.  
-- `token_type: [TokenTypes](#TokenTypes)` – The type of token expected (e.g., access, refresh).
+- `token: \[`Token`\](#Token)` – The token object to validate.  
+- `token_type: \[`TokenTypes`\](#TokenTypes)` – The type of token expected (e.g., access, refresh).
 
 **Returns:**  
-- [AnyUser](#AnyUser) – The authenticated user object if the token is valid.
+- \[`AnyUser`\](#AnyUser) – The authenticated user object if the token is valid.
 
 **Raises:**  
 - `InvalidTokenError` – If the token didn't match the expected type.  
@@ -431,7 +431,7 @@ Authenticates a user by verifying their username and password.
 - `password: str` – The password to verify.
 
 **Returns:**  
-- [AnyUser](#AnyUser) – The authenticated user object if credentials are correct.  
+- \[`AnyUser`\](#AnyUser) – The authenticated user object if credentials are correct.  
 - `False` – If the credentials are invalid.
 
 ---
@@ -444,10 +444,10 @@ Authenticates a user by verifying their username and password.
 Retrieves the authenticated user from an access token.
 
 **Arguments:**  
-- `token: [Token](#Token)` – The access token of the user.
+- `token: \[`Token`\](#Token)` – The access token of the user.
 
 **Returns:**  
-- [AnyUser](#AnyUser) – The authenticated user object if the token is valid.
+- \[`AnyUser`\](#AnyUser) – The authenticated user object if the token is valid.
 
 **Raises:**  
 - `CredentialsException` – If the token is invalid or expired.  
@@ -463,10 +463,10 @@ Retrieves the authenticated user from an access token.
 Retrieves the authenticated administrator from an access token and ensures the user has administrative privileges.
 
 **Arguments:**  
-- `token: [Token](#Token)` – The access token of the user.
+- `token: \[`Token`\](#Token)` – The access token of the user.
 
 **Returns:**  
-- [Administrator](#Administrator) – The administrator user object if authentication and authorization succeed.
+- \[`Administrator`\](#Administrator) – The administrator user object if authentication and authorization succeed.
 
 **Raises:**  
 - `CredentialsException` – If the token is invalid or expired.  
@@ -483,10 +483,10 @@ Retrieves the authenticated administrator from an access token and ensures the u
 Retrieves the authenticated user from a refresh token.
 
 **Arguments:**  
-- `token: [Token](#Token)` – The refresh token of the user.
+- `token: \[`Token`\](#Token)` – The refresh token of the user.
 
 **Returns:**  
-- [AnyUser](#AnyUser) – The authenticated user object if the refresh token is valid.
+- \[`AnyUser`\](#AnyUser) – The authenticated user object if the refresh token is valid.
 
 **Raises:**  
 - `CredentialsException` – If the token is invalid or expired.  
@@ -533,12 +533,12 @@ Hashes a plain-text password using the configured password hashing context.
 Creates a JWT token of the specified type with the given payload and expiration time.
 
 **Arguments:**  
-- `type: [TokenTypes](#TokenTypes)` – The type of token to create (e.g., access, refresh).  
+- `type: \[`TokenTypes`\](#TokenTypes)` – The type of token to create (e.g., access, refresh).  
 - `data: dict` – The payload data to include in the token.  
 - `expires_delta: timedelta` – The time duration after which the token will expire.
 
 **Returns:**  
-- [Token](#Token) – The encoded JWT token.
+- \[`Token`\](#Token) – The encoded JWT token.
 
 ---
 
@@ -554,7 +554,7 @@ Creates an access token with the given payload and expiration time.
 - `expires_delta: timedelta` – The time duration after which the token will expire.
 
 **Returns:**  
-- [Token](#Token) – The encoded access token.
+- \[`Token`\](#Token) – The encoded access token.
 
 ---
 
@@ -570,7 +570,7 @@ Creates a refresh token with the given payload and expiration time.
 - `expires_delta: timedelta` – The time duration after which the token will expire.
 
 **Returns:**  
-- [Token](#Token) – The encoded refresh token.
+- \[`Token`\](#Token) – The encoded refresh token.
 
 ---
 
@@ -582,10 +582,10 @@ Creates a refresh token with the given payload and expiration time.
 Generates both access and refresh tokens for a given user.
 
 **Arguments:**  
-- `user: [AnyUser](#AnyUser)` – The user for whom the tokens are being created.
+- `user: \[`AnyUser`\](#AnyUser)` – The user for whom the tokens are being created.
 
 **Returns:**  
-- [Tokens](#Tokens) – An object containing `access_token` and `refresh_token`.
+- \[`Tokens`\](#Tokens) – An object containing `access_token` and `refresh_token`.
 
 ---
 
@@ -598,7 +598,7 @@ Checks whether a JWT payload corresponds to a specific token type.
 
 **Arguments:**  
 - `payload: dict` – The decoded JWT payload.  
-- `token_type: [TokenTypes](#TokenTypes)` – The type to check against (e.g., access, refresh).
+- `token_type: \[`TokenTypes`\](#TokenTypes)` – The type to check against (e.g., access, refresh).
 
 **Returns:**  
 - `bool` – `True` if the payload matches the token type, otherwise `False`.
@@ -643,7 +643,7 @@ Determines whether a JWT payload is a refresh token.
 Dependency annotation for FastAPI routes that require administrator authentication.
 
 **Returns:**  
-`[Administrator](#Administrator)` – The authenticated administrator object.
+`\[`Administrator`\](#Administrator)` – The authenticated administrator object.
 
 **Raises:**  
 - `HTTPException` – If the user is not an administrator or token validation fails.
@@ -658,7 +658,7 @@ Dependency annotation for FastAPI routes that require administrator authenticati
 Dependency annotation for FastAPI routes that require user authentication.
 
 **Returns:**  
-`[AnyUser](#AnyUser)` – The authenticated user object.
+`\[`AnyUser`\](#AnyUser)` – The authenticated user object.
 
 **Raises:**  
 - `CredentialsException` – If token validation fails.
@@ -673,7 +673,7 @@ Dependency annotation for FastAPI routes that require user authentication.
 Dependency annotation for FastAPI routes that require a valid refresh token.
 
 **Returns:**  
-`[AnyUser](#AnyUser)` – The authenticated user object associated with the refresh token.
+\[``AnyUser``\](#AnyUser) – The authenticated user object associated with the refresh token.
 
 **Raises:**  
 - `CredentialsException` – If token validation fails. 
