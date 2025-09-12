@@ -12,7 +12,7 @@ The core of the API is built upon the FastAPI Library. Its other main dependenci
 - Psycopg - responsible for connecting with the [CVMS' PostgreSQL Database](PostgreSQL-Database).
 <br/><br/>
 # Structure
-<img width="250" height="350" alt="Modules hierarchy diagram" align="right" src="https://github.com/user-attachments/assets/0e33f6ee-bd10-4629-adbf-d50e5cca37a5" />
+<img width="400" height="560" alt="Modules hierarchy diagram" align="right" src="https://github.com/user-attachments/assets/0e33f6ee-bd10-4629-adbf-d50e5cca37a5" />
 
 Cherry API structure's major principle is the seperation of modules. The FastAPI app object only directly references the top-level modules, which include:
 
