@@ -1,18 +1,18 @@
 Cherry API is a core component of the CVMS Stack, serving as an intermediate layer that bridges the frontend with low-level backend solutions. It provides the web application with HTML and WebSocket endpoints, enabling secure and streamlined data transfer.
 <br/><br/>
-## Table of Contents
+# Table of Contents
 - [Technologies used](#Technologies)
 - [Structure](#Structure)
 - [Documentation](#Documentation)
 <br/><br/>
-## Technologies
+# Technologies
 Cherry API is primarily built using functional Python, with certain modules following an object-oriented approach. Pydantic is used for defining data models and documenting variable types.<br/><br/>
 The core of the API is built upon the FastAPI Library. Its other main dependencies include, but are not limited to:
 - Libvirt Virtualization API - enabling direct interaction with virtual machines.
 - Psycopg - responsible for connecting with the [CVMS' PostgreSQL Database](PostgreSQL-Database).
 <br/><br/>
-## Structure
-<img width="500" height="430" alt="App modules" src="https://github.com/user-attachments/assets/9919d111-29bb-472d-a219-05fd8acae8b0" align="right"/>
+# Structure
+<img width="500" height="700" alt="Modules hierarchy diagram" align="right" src="https://github.com/user-attachments/assets/0e33f6ee-bd10-4629-adbf-d50e5cca37a5" />
 
 Cherry API structure's major principle is the seperation of modules. The FastAPI app object only directly references the top-level modules, which include:
 
@@ -42,8 +42,34 @@ from .functions import *
 from .models import *
 ```
 ### Using modules
-It is recommended to avoid importing entire modules to prevent circular import issues.<br/>
-- ❌ `from application.users import *`<br/>
-- ✔ `from application.users.permissions import *` or `from application.users.permissions import verify_permissions`<br/>
+It is recommended to avoid importing entire modules to prevent circular import issues.
 <br/><br/>
-## Documentation
+# Documentation
+
+## Authentication Module
+`application.authentication`
+This module is responsible for providing authentication to the application.
+
+### `validate_user_token`
+
+**Type:**  
+`Function`
+
+**Description:**  
+Validates a user token to ensure it matches the expected type and is not expired.
+
+**Arguments:**  
+- `token: Token` – The token object to validate.  
+- `token_type: TokenTypes` – The type of token expected (e.g., access, refresh).
+
+**Returns:**  
+`AnyUser` – The authenticated user object if the token is valid.
+
+**Raises:**  
+- `InvalidTokenError` – If the token didn't match the expected type.  
+- `CredentialsException` – If the token is expired or invalid.
+
+
+
+
+
