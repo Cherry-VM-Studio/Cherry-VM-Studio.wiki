@@ -1,56 +1,68 @@
 Cherry API is a core component of the CVMS Stack, serving as an intermediate layer that bridges the frontend with low-level backend solutions. It provides the web application with HTML and WebSocket endpoints, enabling secure and streamlined data transfer.
 <br/><br/>
+
 # Table of Contents
-- [Technologies used](#Technologies)
-- [Structure](#Structure)
-- [Documentation](#Documentation)
-   - [Users Module](#Users-Module)
-       - [Models](#models)
-       - [Functions](#functions)
-   - [Authentication Module](#Authentication-Module)
-       - [Models](#models-1)
-       - [Functions](#functions-1)
-       - [Dependency Annotations](#dependency-annotations)
-<br/><br/>
+
+-   [Technologies used](#Technologies)
+-   [Structure](#Structure)
+-   [Documentation](#Documentation)
+    -   [Users Module](#Users-Module)
+        -   [Models](#models)
+        -   [Functions](#functions)
+    -   [Authentication Module](#Authentication-Module) - [Models](#models-1) - [Functions](#functions-1) - [Dependency Annotations](#dependency-annotations)
+        <br/><br/>
+
 # Technologies
+
 Cherry API is primarily built using functional Python, with certain modules following an object-oriented approach. Pydantic is used for defining data models and documenting variable types.<br/><br/>
 The core of the API is built upon the FastAPI Library. Its other main dependencies include, but are not limited to:
-- Libvirt Virtualization API - enabling direct interaction with virtual machines.
-- Psycopg - responsible for connecting with the [CVMS' PostgreSQL Database](PostgreSQL-Database).
-<br/><br/>
+
+-   Libvirt Virtualization API - enabling direct interaction with virtual machines.
+-   Psycopg - responsible for connecting with the [CVMS' PostgreSQL Database](PostgreSQL-Database).
+    <br/><br/>
+
 # Structure
+
 <img width="400" alt="Modules hierarchy diagram" align="right" src="https://github.com/user-attachments/assets/0e33f6ee-bd10-4629-adbf-d50e5cca37a5" />
 
 Cherry API structure's major principle is the seperation of modules. The FastAPI app object only directly references the top-level modules, which include:
 
-- the `endpoints` module - defining the App's endpoints.
-- the `exceptions` module - modifying the App's exception handlers.
+-   the `endpoints` module - defining the App's endpoints.
+-   the `exceptions` module - modifying the App's exception handlers.
 
 These top-level modules reference lower-level modules as presented in the graphic.<br/><br/>
 ⚠ **To maintain code clarity as the API grows, modules of the same hierarchy must not reference each other.**
+
 > **E.g.:** functions in the `users` module should not verify whether a user is logged in, as this responsibility belongs to the `authentication` module. Such checks should instead be performed at a higher level.
 
 > **Exception:** It is permitted to import class models from the same or higher-level modules in the hierarchy.
 
 ### Creating new modules
+
 **Each module is required to:**
+
 1. Include the `__init__.py` file.
 2. Export all submodules by default.
 3. Follow the naming conventions for the included files:
-   - `models.py` – contains all module-specific data models
+    - `models.py` – contains all module-specific data models
 4. Be placed in the `/api/application/` directory within the `/API` project.
 
 **Notes:**
-- Modules can include submodules to improve code organization.
-- It is recommended that the `__init__.py` file contains only exports, for example:
+
+-   Modules can include submodules to improve code organization.
+-   It is recommended that the `__init__.py` file contains only exports, for example:
+
 ```py
 from .constants import *
 from .functions import *
 from .models import *
 ```
+
 ### Using modules
+
 It is recommended to avoid importing entire modules to prevent circular import issues.
 <br/><br/>
+
 # Documentation
 
 <details open>
@@ -70,271 +82,309 @@ _This module is responsible for retrieving and managing user data._
 </summary>
 
 #### `AccountTypes`
+
 Represents possible account types in the system.
 
-**Type:**  `Literal`
+**Type:** `Literal`
 
-**Values:**  
-- `"administrative"` – Administrative account.  
-- `"client"` – Client account.
+**Values:**
+
+-   `"administrative"` – Administrative account.
+-   `"client"` – Client account.
 
 ---
 
 #### `GroupInDB`
+
 Represents a group stored in the database.
 
-**Type:**  `Pydantic Model`
+**Type:** `Pydantic Model`
 
-**Fields:**  
-- `uuid: UUID` – Unique identifier of the group.  
-- `name: str` – Name of the group.
+**Fields:**
+
+-   `uuid: UUID` – Unique identifier of the group.
+-   `name: str` – Name of the group.
 
 ---
 
 #### `RoleInDB`
+
 Represents a role stored in the database.
 
-**Type:**  `Pydantic Model`
+**Type:** `Pydantic Model`
 
-**Fields:**  
-- `uuid: UUID` – Unique identifier of the role.  
-- `name: str` – Name of the role.  
-- `permissions: int` – Permission level (bitmask or numeric value).
+**Fields:**
+
+-   `uuid: UUID` – Unique identifier of the role.
+-   `name: str` – Name of the role.
+-   `permissions: int` – Permission level (bitmask or numeric value).
 
 ---
 
 #### `AdministratorInDB`
+
 Represents an administrator account stored in the database.
 
-**Type:**  `Pydantic Model`
+**Type:** `Pydantic Model`
 
-**Fields:**  
-- `uuid: UUID` – Unique identifier of the administrator.  
-- `password: str` – Hashed password.  
-- `username: str` – Username of the administrator.  
-- `email: str | None` – Optional email address.  
-- `name: str | None` – Optional first name.  
-- `surname: str | None` – Optional surname.  
-- `creation_date: date` – Date of account creation. Defaults to today.  
-- `last_active: datetime | None` – Last login timestamp.  
-- `disabled: bool` – Whether the account is disabled. Defaults to `False`.
+**Fields:**
+
+-   `uuid: UUID` – Unique identifier of the administrator.
+-   `password: str` – Hashed password.
+-   `username: str` – Username of the administrator.
+-   `email: str | None` – Optional email address.
+-   `name: str | None` – Optional first name.
+-   `surname: str | None` – Optional surname.
+-   `creation_date: date` – Date of account creation. Defaults to today.
+-   `last_active: datetime | None` – Last login timestamp.
+-   `disabled: bool` – Whether the account is disabled. Defaults to `False`.
 
 ---
 
 #### `ClientInDB`
+
 Represents a client account stored in the database.
 
-**Type:**  `Pydantic Model`
+**Type:** `Pydantic Model`
 
-**Fields:**  
-- `uuid: UUID` – Unique identifier of the client.  
-- `password: str` – Hashed password.  
-- `username: str` – Username of the client.  
-- `email: str | None` – Optional email address.  
-- `name: str | None` – Optional first name.  
-- `surname: str | None` – Optional surname.  
-- `creation_date: date` – Date of account creation. Defaults to today.  
-- `last_active: datetime | None` – Last login timestamp.  
-- `disabled: bool` – Whether the account is disabled. Defaults to `False`.
+**Fields:**
+
+-   `uuid: UUID` – Unique identifier of the client.
+-   `password: str` – Hashed password.
+-   `username: str` – Username of the client.
+-   `email: str | None` – Optional email address.
+-   `name: str | None` – Optional first name.
+-   `surname: str | None` – Optional surname.
+-   `creation_date: date` – Date of account creation. Defaults to today.
+-   `last_active: datetime | None` – Last login timestamp.
+-   `disabled: bool` – Whether the account is disabled. Defaults to `False`.
 
 ---
 
 #### `AdministratorsRoles`
+
 Represents the database relation between administrators and their roles.
 
-**Type:**  `Pydantic Model`
+**Type:** `Pydantic Model`
 
-**Fields:**  
-- `administrator_uuid: UUID` – Identifier of the administrator.  
-- `role_uuid: UUID` – Identifier of the role.
+**Fields:**
+
+-   `administrator_uuid: UUID` – Identifier of the administrator.
+-   `role_uuid: UUID` – Identifier of the role.
 
 ---
 
 #### `ClientsGroups`
+
 Represents the database relation between clients and their groups.
 
-**Type:**  `Pydantic Model`
+**Type:** `Pydantic Model`
 
-**Fields:**  
-- `client_uuid: UUID` – Identifier of the client.  
-- `group_uuid: UUID` – Identifier of the group.
+**Fields:**
+
+-   `client_uuid: UUID` – Identifier of the client.
+-   `group_uuid: UUID` – Identifier of the group.
 
 ---
 
 #### `AnyUserInDB`
-Represents any user type stored in the database.  
 
-**Type:**  `Union`
+Represents any user type stored in the database.
 
-**Possible Values:**  
-- `AdministratorInDB` [<sub>(ref)&nbsp;</sub>](#administratorindb)  
-- `ClientInDB` [<sub>(ref)&nbsp;</sub>](#clientindb)
+**Type:** `Union`
+
+**Possible Values:**
+
+-   `AdministratorInDB` [<sub>(ref)&nbsp;</sub>](#administratorindb)
+-   `ClientInDB` [<sub>(ref)&nbsp;</sub>](#clientindb)
 
 ---
 
 #### `Group`
+
 API response model extending `GroupInDB` [<sub>(ref)&nbsp;</sub>](#groupindb) with associated users.
 
-**Type:**  `Pydantic Model`  
+**Type:** `Pydantic Model`
 
-**Fields:**  
-- `uuid: UUID` – Group ID.  
-- `name: str` – Group name.  
-- `users: list[ClientInDB]` [<sub>(ref)&nbsp;</sub>](#clientindb) – Users in the group.
+**Fields:**
+
+-   `uuid: UUID` – Group ID.
+-   `name: str` – Group name.
+-   `users: list[ClientInDB]` [<sub>(ref)&nbsp;</sub>](#clientindb) – Users in the group.
 
 ---
 
 #### `Role`
+
 API response model extending `RoleInDB` [<sub>(ref)&nbsp;</sub>](#roleindb) with associated administrators.
 
-**Type:**  `Pydantic Model`
+**Type:** `Pydantic Model`
 
-**Fields:**  
-- `uuid: UUID` – Role ID.  
-- `name: str` – Role name.  
-- `permissions: int` – Permission level.  
-- `users: list[AdministratorInDB]` [<sub>(ref)&nbsp;</sub>](#administratorindb) – Administrators with this role.
+**Fields:**
+
+-   `uuid: UUID` – Role ID.
+-   `name: str` – Role name.
+-   `permissions: int` – Permission level.
+-   `users: list[AdministratorInDB]` [<sub>(ref)&nbsp;</sub>](#administratorindb) – Administrators with this role.
 
 ---
 
 #### `Administrator`
+
 API response model extending `AdministratorInDB` [<sub>(ref)&nbsp;</sub>](#administratorindb) with additional fields for account type, roles, and permissions.
 
-**Type:**  `Pydantic Model`
+**Type:** `Pydantic Model`
 
-**Fields:**  
-- `uuid: UUID` – Unique identifier of the administrator.  
-- `password: str` – Hashed password.  
-- `username: str` – Username of the administrator.  
-- `email: str | None` – Optional email address.  
-- `name: str | None` – Optional first name.  
-- `surname: str | None` – Optional surname.  
-- `creation_date: date` – Date of account creation. Defaults to today.  
-- `last_active: datetime | None` – Last login timestamp.  
-- `disabled: bool` – Whether the account is disabled. Defaults to `False`.  
-- `account_type: Literal["administrative"]` – Always `"administrative"`.  
-- `roles: list[RoleInDB]` [<sub>(ref)&nbsp;</sub>](#roleindb) – Roles assigned to the administrator.  
-- `permissions: int` – Permission level.  
+**Fields:**
+
+-   `uuid: UUID` – Unique identifier of the administrator.
+-   `password: str` – Hashed password.
+-   `username: str` – Username of the administrator.
+-   `email: str | None` – Optional email address.
+-   `name: str | None` – Optional first name.
+-   `surname: str | None` – Optional surname.
+-   `creation_date: date` – Date of account creation. Defaults to today.
+-   `last_active: datetime | None` – Last login timestamp.
+-   `disabled: bool` – Whether the account is disabled. Defaults to `False`.
+-   `account_type: Literal["administrative"]` – Always `"administrative"`.
+-   `roles: list[RoleInDB]` [<sub>(ref)&nbsp;</sub>](#roleindb) – Roles assigned to the administrator.
+-   `permissions: int` – Permission level.
 
 ---
 
 #### `Client`
+
 API response model extending `ClientInDB` [<sub>(ref)&nbsp;</sub>](#clientindb) with account type and groups.
 
-**Type:**  `Pydantic Model`
+**Type:** `Pydantic Model`
 
-**Fields:**  
-- `uuid: UUID` – Unique identifier of the client.  
-- `password: str` – Hashed password.  
-- `username: str` – Username of the client.  
-- `email: str | None` – Optional email address.  
-- `name: str | None` – Optional first name.  
-- `surname: str | None` – Optional surname.  
-- `creation_date: date` – Date of account creation. Defaults to today.  
-- `last_active: datetime | None` – Last login timestamp.  
-- `disabled: bool` – Whether the account is disabled. Defaults to `False`.  
-- `account_type: Literal["client"]` – Always `"client"`.  
-- `groups: list[GroupInDB]` [<sub>(ref)&nbsp;</sub>](#groupindb) – Groups the client belongs to.  
+**Fields:**
+
+-   `uuid: UUID` – Unique identifier of the client.
+-   `password: str` – Hashed password.
+-   `username: str` – Username of the client.
+-   `email: str | None` – Optional email address.
+-   `name: str | None` – Optional first name.
+-   `surname: str | None` – Optional surname.
+-   `creation_date: date` – Date of account creation. Defaults to today.
+-   `last_active: datetime | None` – Last login timestamp.
+-   `disabled: bool` – Whether the account is disabled. Defaults to `False`.
+-   `account_type: Literal["client"]` – Always `"client"`.
+-   `groups: list[GroupInDB]` [<sub>(ref)&nbsp;</sub>](#groupindb) – Groups the client belongs to.
 
 ---
 
 #### `AnyUser`
-Represents any user type in API responses.  
 
-**Type:**  `Union`
+Represents any user type in API responses.
 
-**Possible Values:**  
-- `Administrator` [<sub>(ref)&nbsp;</sub>](#administrator)  
-- `Client` [<sub>(ref)&nbsp;</sub>](#client)
+**Type:** `Union`
+
+**Possible Values:**
+
+-   `Administrator` [<sub>(ref)&nbsp;</sub>](#administrator)
+-   `Client` [<sub>(ref)&nbsp;</sub>](#client)
 
 ---
 
 #### `CreatedGroup`
+
 Request model for creating a new group. Extends `Group` [<sub>(ref)&nbsp;</sub>](#group) and auto-generates a UUID on initialization.
 
-**Type:**  `Pydantic Model`
+**Type:** `Pydantic Model`
 
-**Fields:**  
-- `uuid: UUID | None` – Auto-generated UUID even if one was provided.  
-- `name: str` – Group name.  
-- `users: list[UUID]` – UUIDs of users in the group.
+**Fields:**
+
+-   `uuid: UUID | None` – Auto-generated UUID even if one was provided.
+-   `name: str` – Group name.
+-   `users: list[UUID]` – UUIDs of users in the group.
 
 ---
 
 #### `CreateAdministratorForm`
+
 Request model for creating a new administrator. Extends `Administrator` [<sub>(ref)&nbsp;</sub>](#administrator) and auto-generates a UUID on initialization.
 
-**Type:**  `Pydantic Model`
+**Type:** `Pydantic Model`
 
-**Fields:**  
-- `uuid: UUID | None` – Auto-generated UUID even if one was provided.  
-- `username: str` – Username of the administrator.  
-- `password: str` – Hashed password.  
-- `email: str | None` – Optional email address.  
-- `name: str | None` – Optional first name.  
-- `surname: str | None` – Optional surname.  
-- `creation_date: date` – Date of account creation. Defaults to today.  
-- `last_active: datetime | None` – Last login timestamp.  
-- `disabled: bool` – Whether the account is disabled. Defaults to `False`.  
-- `roles: list[UUID]` – UUIDs of assigned roles.  
+**Fields:**
+
+-   `uuid: UUID | None` – Auto-generated UUID even if one was provided.
+-   `username: str` – Username of the administrator.
+-   `password: str` – Hashed password.
+-   `email: str | None` – Optional email address.
+-   `name: str | None` – Optional first name.
+-   `surname: str | None` – Optional surname.
+-   `creation_date: date` – Date of account creation. Defaults to today.
+-   `last_active: datetime | None` – Last login timestamp.
+-   `disabled: bool` – Whether the account is disabled. Defaults to `False`.
+-   `roles: list[UUID]` – UUIDs of assigned roles.
 
 ---
 
 #### `CreateClientForm`
+
 Request model for creating a new client. Extends `Client` [<sub>(ref)&nbsp;</sub>](#client) and auto-generates a UUID on initialization.
 
-**Type:**  `Pydantic Model`
+**Type:** `Pydantic Model`
 
-**Fields:**  
-- `uuid: UUID | None` – Auto-generated UUID even if one was provided.  
-- `username: str` – Username of the client.  
-- `password: str` – Hashed password.  
-- `email: str | None` – Optional email address.  
-- `name: str | None` – Optional first name.  
-- `surname: str | None` – Optional surname.  
-- `creation_date: date` – Date of account creation. Defaults to today.  
-- `last_active: datetime | None` – Last login timestamp.  
-- `disabled: bool` – Whether the account is disabled. Defaults to `False`.  
-- `groups: list[UUID]` – UUIDs of assigned groups.  
-- Other inherited fields from `Client` [<sub>(ref)&nbsp;</sub>](#client).  
+**Fields:**
+
+-   `uuid: UUID | None` – Auto-generated UUID even if one was provided.
+-   `username: str` – Username of the client.
+-   `password: str` – Hashed password.
+-   `email: str | None` – Optional email address.
+-   `name: str | None` – Optional first name.
+-   `surname: str | None` – Optional surname.
+-   `creation_date: date` – Date of account creation. Defaults to today.
+-   `last_active: datetime | None` – Last login timestamp.
+-   `disabled: bool` – Whether the account is disabled. Defaults to `False`.
+-   `groups: list[UUID]` – UUIDs of assigned groups.
+-   Other inherited fields from `Client` [<sub>(ref)&nbsp;</sub>](#client).
 
 ---
 
 #### `CreateUserForm`
-Represents any valid form for creating a user.  
 
-**Type:**  `Union`
+Represents any valid form for creating a user.
 
-**Possible Values:**  
-- `CreateAdministratorForm` [<sub>(ref)&nbsp;</sub>](#createadministratorform)  
-- `CreateClientForm` [<sub>(ref)&nbsp;</sub>](#createclientform)
+**Type:** `Union`
+
+**Possible Values:**
+
+-   `CreateAdministratorForm` [<sub>(ref)&nbsp;</sub>](#createadministratorform)
+-   `CreateClientForm` [<sub>(ref)&nbsp;</sub>](#createclientform)
 
 ---
 
 #### `ModifyUserForm`
+
 Request model for modifying user details.
 
-**Type:**  `Pydantic Model`
+**Type:** `Pydantic Model`
 
-**Fields:**  
-- `username: str | None` – New username.  
-- `email: str | None` – New email.  
-- `name: str | None` – New first name.  
-- `surname: str | None` – New surname.  
-- `roles: list[UUID] | None` – New roles for administrator users.  
-- `groups: list[UUID] | None` – New groups for client users.
+**Fields:**
+
+-   `username: str | None` – New username.
+-   `email: str | None` – New email.
+-   `name: str | None` – New first name.
+-   `surname: str | None` – New surname.
+-   `roles: list[UUID] | None` – New roles for administrator users.
+-   `groups: list[UUID] | None` – New groups for client users.
 
 ---
 
 #### `Filters`
+
 Represents filter parameters for querying users.
 
-**Type:**  `Pydantic Model`
+**Type:** `Pydantic Model`
 
-**Fields:**  
-- `account_type: AccountTypes` [<sub>(ref)&nbsp;</sub>](#accounttypes) `| None` – Filter by account type.  
-- `group: UUID | None` – Filter by group ID.  
-- `role: UUID | None` – Filter by role ID.
+**Fields:**
+
+-   `account_type: AccountTypes` [<sub>(ref)&nbsp;</sub>](#accounttypes) `| None` – Filter by account type.
+-   `group: UUID | None` – Filter by group ID.
+-   `role: UUID | None` – Filter by role ID.
 
 ---
 
@@ -351,101 +401,115 @@ Represents filter parameters for querying users.
 
 #### `is_admin`
 
-  
 Checks whether a given user has an administrator account type.
 
-**Arguments:**  
-- `user: AnyUser` [<sub>ref</sub>](#anyuser) – The user object to check.
+**Arguments:**
 
-**Returns:**  
-- `bool` – `True` if the user is an administrator, otherwise `False`.
+-   `user: AnyUser` [<sub>ref</sub>](#anyuser) – The user object to check.
+
+**Returns:**
+
+-   `bool` – `True` if the user is an administrator, otherwise `False`.
 
 ---
 
 #### `is_client`
 
-  
 Checks whether a given user has a client account type.
 
-**Arguments:**  
-- `user: AnyUser` [<sub>ref</sub>](#anyuser) – The user object to check.
+**Arguments:**
 
-**Returns:**  
-- `bool` – `True` if the user is a client, otherwise `False`.
+-   `user: AnyUser` [<sub>ref</sub>](#anyuser) – The user object to check.
+
+**Returns:**
+
+-   `bool` – `True` if the user is a client, otherwise `False`.
 
 ---
 
 #### `has_permissions`
-  
+
 Determines whether a user has all permissions specified by a given mask. Uses bitwise OR to validate against the user’s permissions. It is recommended to use the `verify_permissions` [<sub>ref</sub>](#verify_permissions) function instead, unless you need to implement custom behavior for missing permissions.
 
-**Arguments:**  
-- `user: AnyUser` [<sub>ref</sub>](#anyuser) – The user whose permissions are checked.  
-- `mask: int = 0` – The permission mask to verify.
+**Arguments:**
 
-**Returns:**  
-- `bool` – `True` if the user has all required permissions, otherwise `False`. Will **always** return `False` for client users, even when mask is 0.
+-   `user: AnyUser` [<sub>ref</sub>](#anyuser) – The user whose permissions are checked.
+-   `mask: int = 0` – The permission mask to verify.
+
+**Returns:**
+
+-   `bool` – `True` if the user has all required permissions, otherwise `False`. Will **always** return `False` for client users, even when mask is 0.
 
 ---
 
 #### `verify_permissions`
-  
+
 Validates that a user has the required permissions. Raises an exception if not.
 
-**Arguments:**  
-- `user: AnyUser` [<sub>ref</sub>](#anyuser) – The user to validate.  
-- `mask: int = 0` – The required permission mask.
+**Arguments:**
 
-**Returns:**  
-- `None`
+-   `user: AnyUser` [<sub>ref</sub>](#anyuser) – The user to validate.
+-   `mask: int = 0` – The required permission mask.
 
-**Raises:**  
-- `HTTPException` – With status code `403` if the user lacks the required permissions. Will **always** raise this for client users, even when mask is 0.
+**Returns:**
+
+-   `None`
+
+**Raises:**
+
+-   `HTTPException` – With status code `403` if the user lacks the required permissions. Will **always** raise this for client users, even when mask is 0.
 
 ---
 
 #### `verify_can_manage_user`
 
-  
 Checks whether the current user has permission to manage another user. A user can always manage themselves. Managing other users requires elevated permissions depending on the target’s account type.
 
-**Arguments:**  
-- `current_user: AnyUser` [<sub>ref</sub>](#anyuser) – The user performing the action.  
-- `modified_user: AnyUser` [<sub>ref</sub>](#anyuser) – The target user being managed.
+**Arguments:**
 
-**Returns:**  
-- `None`
+-   `current_user: AnyUser` [<sub>ref</sub>](#anyuser) – The user performing the action.
+-   `modified_user: AnyUser` [<sub>ref</sub>](#anyuser) – The target user being managed.
 
-**Raises:**  
-- `HTTPException` – With status code `403` if the current user lacks the required permissions.
+**Returns:**
+
+-   `None`
+
+**Raises:**
+
+-   `HTTPException` – With status code `403` if the current user lacks the required permissions.
 
 ---
 
 #### `verify_can_change_password`
-  
+
 Checks whether the current user has permission to change another user’s password. A user can always change their own password. Changing other users’ passwords requires elevated permissions depending on the target’s account type.
 
-**Arguments:**  
-- `current_user: AnyUser` [<sub>ref</sub>](#anyuser) – The user performing the action.  
-- `modified_user: AnyUser` [<sub>ref</sub>](#anyuser) – The target user whose password is being modified.
+**Arguments:**
 
-**Returns:**  
-- `None`
+-   `current_user: AnyUser` [<sub>ref</sub>](#anyuser) – The user performing the action.
+-   `modified_user: AnyUser` [<sub>ref</sub>](#anyuser) – The target user whose password is being modified.
 
-**Raises:**  
-- `HTTPException` – With status code `403` if the current user lacks the required permissions.
+**Returns:**
+
+-   `None`
+
+**Raises:**
+
+-   `HTTPException` – With status code `403` if the current user lacks the required permissions.
 
 ---
 
 #### `verify_permission_integrity`
-  
+
 Ensures that the combined permissions of all assigned roles add up to the full permission set. This is used to verify the integrity of assigned roles against the system’s maximum possible permissions.
 
-**Arguments:**  
-- `assigned_roles: RoleInDB` [<sub>ref</sub>](#roleindb) – A collection of roles assigned to the user.
+**Arguments:**
 
-**Returns:**  
-- `bool` – `True` if the combined permissions cover all possible permissions, otherwise `False`.
+-   `assigned_roles: RoleInDB` [<sub>ref</sub>](#roleindb) – A collection of roles assigned to the user.
+
+**Returns:**
+
+-   `bool` – `True` if the combined permissions cover all possible permissions, otherwise `False`.
 
 ---
 
@@ -453,150 +517,162 @@ Ensures that the combined permissions of all assigned roles add up to the full p
 
 Returns the database table name (`administrators` or `clients`) corresponding to the given user’s account type.
 
-**Arguments:**  
-- `user: AnyUser` [<sub>ref</sub>](#anyuser) – The user object.
+**Arguments:**
 
-**Returns:**  
-- `Literal['administrators', 'clients']` – The table name for the given user.
+-   `user: AnyUser` [<sub>ref</sub>](#anyuser) – The user object.
+
+**Returns:**
+
+-   `Literal['administrators', 'clients']` – The table name for the given user.
 
 ---
 
 #### `get_administrators`
 
-  
 Fetches all administrators from the database, attaching their associated roles and computing permissions.
 
-**Returns:**  
-- `dict[UUID, Administrator]` [<sub>ref</sub>](#administrator) – A mapping of administrator UUIDs to administrator objects.
+**Returns:**
+
+-   `dict[UUID, Administrator]` [<sub>ref</sub>](#administrator) – A mapping of administrator UUIDs to administrator objects.
 
 ---
 
 #### `get_clients`
 
-  
 Fetches all clients from the database, attaching their associated groups.
 
-**Returns:**  
-- `dict[UUID, Client]` [<sub>ref</sub>](#client) – A mapping of client UUIDs to client objects.
+**Returns:**
+
+-   `dict[UUID, Client]` [<sub>ref</sub>](#client) – A mapping of client UUIDs to client objects.
 
 ---
 
 #### `get_all_users`
 
-  
 Fetches all users (administrators and clients) from the database.
 
-**Returns:**  
-- `dict[UUID, Administrator | Client]` – A combined mapping of all user UUIDs to their respective objects.
+**Returns:**
+
+-   `dict[UUID, Administrator | Client]` – A combined mapping of all user UUIDs to their respective objects.
 
 ---
 
 #### `get_administrator_by_field`
 
-  
 Retrieves an administrator from the database by a specific field and attaches their roles and permissions.
 
-**Arguments:**  
-- `field_name: str` – The name of the field to filter by.  
-- `value: str` – The field value to match.
+**Arguments:**
 
-**Returns:**  
-- `Administrator | None` [<sub>ref</sub>](#administrator) – The administrator object if found, otherwise `None`.
+-   `field_name: str` – The name of the field to filter by.
+-   `value: str` – The field value to match.
+
+**Returns:**
+
+-   `Administrator | None` [<sub>ref</sub>](#administrator) – The administrator object if found, otherwise `None`.
 
 ---
 
 #### `get_client_by_field`
 
-  
 Retrieves a client from the database by a specific field and attaches their groups.
 
-**Arguments:**  
-- `field_name: str` – The name of the field to filter by.  
-- `value: str` – The field value to match.
+**Arguments:**
 
-**Returns:**  
-- `Client | None` [<sub>ref</sub>](#client) – The client object if found, otherwise `None`.
+-   `field_name: str` – The name of the field to filter by.
+-   `value: str` – The field value to match.
+
+**Returns:**
+
+-   `Client | None` [<sub>ref</sub>](#client) – The client object if found, otherwise `None`.
 
 ---
 
 #### `get_user_by_field`
 
-  
 Retrieves any user (administrator or client) by a specific field.
 
-**Arguments:**  
-- `field_name: str` – The name of the field to filter by.  
-- `value: str` – The field value to match.
+**Arguments:**
 
-**Returns:**  
-- `AnyUser | None` [<sub>ref</sub>](#anyuser) – The user object if found, otherwise `None`.
+-   `field_name: str` – The name of the field to filter by.
+-   `value: str` – The field value to match.
+
+**Returns:**
+
+-   `AnyUser | None` [<sub>ref</sub>](#anyuser) – The user object if found, otherwise `None`.
 
 ---
 
 #### `get_user_by_username`
 
-  
 Retrieves a user by their username.
 
-**Arguments:**  
-- `username: str` – The username to search for.
+**Arguments:**
 
-**Returns:**  
-- `AnyUser | None` [<sub>ref</sub>](#anyuser) – The user object if found, otherwise `None`.
+-   `username: str` – The username to search for.
+
+**Returns:**
+
+-   `AnyUser | None` [<sub>ref</sub>](#anyuser) – The user object if found, otherwise `None`.
 
 ---
 
 #### `get_user_by_email`
 
-  
 Retrieves a user by their email.
 
-**Arguments:**  
-- `email: str` – The email to search for.
+**Arguments:**
 
-**Returns:**  
-- `AnyUser | None` [<sub>ref</sub>](#anyuser) – The user object if found, otherwise `None`.
+-   `email: str` – The email to search for.
+
+**Returns:**
+
+-   `AnyUser | None` [<sub>ref</sub>](#anyuser) – The user object if found, otherwise `None`.
 
 ---
 
 #### `get_user_by_uuid`
 
-  
 Retrieves a user by their UUID.
 
-**Arguments:**  
-- `uuid: UUID` – The user’s unique identifier.
+**Arguments:**
 
-**Returns:**  
-- `AnyUser | None` [<sub>ref</sub>](#anyuser) – The user object if found, otherwise `None`.
+-   `uuid: UUID` – The user’s unique identifier.
+
+**Returns:**
+
+-   `AnyUser | None` [<sub>ref</sub>](#anyuser) – The user object if found, otherwise `None`.
 
 ---
 
 #### `get_filtered_users`
 
-  
 Fetches users (administrators and/or clients) filtered by role, group, or account type.
 
-**Arguments:**  
-- `filters: Filters` [<sub>ref</sub>](#filters) – Filter options for querying users.
+**Arguments:**
 
-**Returns:**  
-- `dict[UUID, AnyUser]` [<sub>ref</sub>](#anyuser) – A mapping of UUIDs to users matching the filters.
+-   `filters: Filters` [<sub>ref</sub>](#filters) – Filter options for querying users.
+
+**Returns:**
+
+-   `dict[UUID, AnyUser]` [<sub>ref</sub>](#anyuser) – A mapping of UUIDs to users matching the filters.
 
 ---
 
 #### `delete_user_by_uuid`
-  
+
 Deletes a user (administrator or client) by UUID. Ensures administrator role integrity is preserved before committing.
 
-**Arguments:**  
-- `uuid: str` – The UUID of the user to delete.
+**Arguments:**
 
-**Returns:**  
-- `None`
+-   `uuid: str` – The UUID of the user to delete.
 
-**Raises:**  
-- `HTTPException` – If deleting an administrator would violate role integrity.
+**Returns:**
+
+-   `None`
+
+**Raises:**
+
+-   `HTTPException` – If deleting an administrator would violate role integrity.
 
 ---
 
@@ -604,271 +680,307 @@ Deletes a user (administrator or client) by UUID. Ensures administrator role int
 
 Creates a new user (administrator or client), inserting them into the database with hashed password and assigned roles/groups.
 
-**Arguments:**  
-- `user_data: CreateUserForm` [<sub>ref</sub>](#createuserform) – Data for the user being created.
+**Arguments:**
 
-**Returns:**  
-- `AdministratorInDB | ClientInDB` [<sub>ref</sub>](#anyuserindb) – The created user record.
+-   `user_data: CreateUserForm` [<sub>ref</sub>](#createuserform) – Data for the user being created.
+
+**Returns:**
+
+-   `AdministratorInDB | ClientInDB` [<sub>ref</sub>](#anyuserindb) – The created user record.
 
 ---
 
 #### `modify_user`
-  
+
 Modifies an existing user’s data (username, email, name, surname, roles, or groups). Ensures proper updates for administrators and clients.
 
-**Arguments:**  
-- `logged_in_user: AnyUser` [<sub>ref</sub>](#anyuser) – The user performing the modification.  
-- `user_uuid: UUID` – The UUID of the user being modified.  
-- `modification_data: ModifyUserForm` [<sub>ref</sub>](#modifyuserform) – The modifications to apply.
+**Arguments:**
 
-**Returns:**  
-- `AnyUser | None` [<sub>ref</sub>](#anyuser) – The updated user object, or `None` if not found.
+-   `logged_in_user: AnyUser` [<sub>ref</sub>](#anyuser) – The user performing the modification.
+-   `user_uuid: UUID` – The UUID of the user being modified.
+-   `modification_data: ModifyUserForm` [<sub>ref</sub>](#modifyuserform) – The modifications to apply.
+
+**Returns:**
+
+-   `AnyUser | None` [<sub>ref</sub>](#anyuser) – The updated user object, or `None` if not found.
 
 ---
 
 #### `change_user_password`
-  
+
 Changes the password of a user, ensuring it meets complexity requirements.
 
-**Arguments:**  
-- `uuid: UUID` – The user’s UUID.  
-- `new_password: str` – The new password to set.
+**Arguments:**
 
-**Returns:**  
-- `None`
+-   `uuid: UUID` – The user’s UUID.
+-   `new_password: str` – The new password to set.
 
-**Raises:**  
-- `HTTPException` – If the user does not exist or the password does not meet requirements.
+**Returns:**
+
+-   `None`
+
+**Raises:**
+
+-   `HTTPException` – If the user does not exist or the password does not meet requirements.
 
 ---
 
 #### `update_user_last_active`
 
-  
 Updates the `last_active` timestamp of a user to the current time.
 
-**Arguments:**  
-- `user: AnyUser` [<sub>ref</sub>](#anyuser) – The user whose activity is being updated.
+**Arguments:**
 
-**Returns:**  
-- `None`
+-   `user: AnyUser` [<sub>ref</sub>](#anyuser) – The user whose activity is being updated.
+
+**Returns:**
+
+-   `None`
 
 ---
 
 #### `get_group_by_field`
 
- 
-  
-Fetches a group by a given field (e.g., `uuid`, `name`) and attaches its related users.  
+Fetches a group by a given field (e.g., `uuid`, `name`) and attaches its related users.
 
-**Arguments:**  
-- `field_name: str` – The database column name to filter by.  
-- `value: str` – The field value to match.  
+**Arguments:**
 
-**Returns:**  
-- `Group | None` – The matched group object with its users, or `None` if not found.  
+-   `field_name: str` – The database column name to filter by.
+-   `value: str` – The field value to match.
+
+**Returns:**
+
+-   `Group | None` – The matched group object with its users, or `None` if not found.
 
 ---
 
 #### `get_group_by_name`
 
- 
-  
-Fetches a group by its **name**.  
+Fetches a group by its **name**.
 
-**Arguments:**  
-- `name: str` – The group name.  
+**Arguments:**
 
-**Returns:**  
-- `Group | None` [<sub>ref&nbsp;</sub>](#Group) – The matched group object, or `None` if not found.  
+-   `name: str` – The group name.
+
+**Returns:**
+
+-   `Group | None` [<sub>ref&nbsp;</sub>](#Group) – The matched group object, or `None` if not found.
 
 ---
 
 #### `get_group_by_uuid`
 
-Fetches a group by its **UUID**.  
+Fetches a group by its **UUID**.
 
-**Arguments:**  
-- `uuid: UUID` – The UUID of the group.  
+**Arguments:**
 
-**Returns:**  
-- `Group | None` [<sub>ref&nbsp;</sub>](#Group) – The matched group object, or `None` if not found.  
+-   `uuid: UUID` – The UUID of the group.
+
+**Returns:**
+
+-   `Group | None` [<sub>ref&nbsp;</sub>](#Group) – The matched group object, or `None` if not found.
 
 ---
 
 #### `get_all_groups`
 
-Fetches all groups from the database and attaches all linked clients.  
+Fetches all groups from the database and attaches all linked clients.
 
-**Returns:**  
-- `dict[UUID, Group]` [<sub>ref&nbsp;</sub>](#Group) – A dictionary mapping group UUIDs to group objects.  
+**Returns:**
+
+-   `dict[UUID, Group]` [<sub>ref&nbsp;</sub>](#Group) – A dictionary mapping group UUIDs to group objects.
 
 ---
 
 #### `delete_group_by_uuid`
 
-Deletes a group by its UUID.  
+Deletes a group by its UUID.
 
-**Arguments:**  
-- `uuid: UUID` – The UUID of the group.  
+**Arguments:**
 
-**Raises:**  
-- `HTTPException` – If the group does not exist.  
+-   `uuid: UUID` – The UUID of the group.
+
+**Raises:**
+
+-   `HTTPException` – If the group does not exist.
 
 ---
 
 #### `create_group`
-  
-Creates a new group and assigns clients to it.  
 
-**Arguments:**  
-- `group_data: CreatedGroup` – The group creation data.  
+Creates a new group and assigns clients to it.
 
-**Returns:**  
-- `Group` [<sub>ref&nbsp;</sub>](#Group) – The created group object with its assigned users.  
+**Arguments:**
 
-**Raises:**  
-- `HTTPException(409)` – If a group with the same name already exists.  
-- `HTTPException(400)` – If the group name is too long or a client UUID is invalid.  
+-   `group_data: CreatedGroup` – The group creation data.
+
+**Returns:**
+
+-   `Group` [<sub>ref&nbsp;</sub>](#Group) – The created group object with its assigned users.
+
+**Raises:**
+
+-   `HTTPException(409)` – If a group with the same name already exists.
+-   `HTTPException(400)` – If the group name is too long or a client UUID is invalid.
 
 ---
 
 #### `update_user_groups`
 
-Updates the set of groups a client belongs to by calculating differences between old and new group memberships.  
+Updates the set of groups a client belongs to by calculating differences between old and new group memberships.
 
-**Arguments:**  
-- `user_uuid: UUID` – The UUID of the client.  
-- `old_groups: set[UUID] | list[UUID]` – The client’s current groups.  
-- `new_groups: set[UUID] | list[UUID]` – The client’s desired groups.  
+**Arguments:**
+
+-   `user_uuid: UUID` – The UUID of the client.
+-   `old_groups: set[UUID] | list[UUID]` – The client’s current groups.
+-   `new_groups: set[UUID] | list[UUID]` – The client’s desired groups.
 
 ---
 
 #### `join_user_to_group`
 
-Adds a client to a group.  
+Adds a client to a group.
 
-**Arguments:**  
-- `group_uuid: UUID` – The UUID of the group.  
-- `client_uuid: UUID` – The UUID of the client.  
+**Arguments:**
 
-**Raises:**  
-- `HTTPException(400)` – If the group or client does not exist.  
+-   `group_uuid: UUID` – The UUID of the group.
+-   `client_uuid: UUID` – The UUID of the client.
+
+**Raises:**
+
+-   `HTTPException(400)` – If the group or client does not exist.
 
 ---
 
 #### `remove_user_from_group`
 
-Removes a client from a group.  
+Removes a client from a group.
 
-**Arguments:**  
-- `group_uuid: UUID` – The UUID of the group.  
-- `client_uuid: UUID` – The UUID of the client.  
+**Arguments:**
 
-**Raises:**  
-- `HTTPException(400)` – If the group or client does not exist.  
+-   `group_uuid: UUID` – The UUID of the group.
+-   `client_uuid: UUID` – The UUID of the client.
+
+**Raises:**
+
+-   `HTTPException(400)` – If the group or client does not exist.
 
 ---
 
 #### `get_role_by_field`
 
-Fetches a role by a specified field and attaches all associated administrators.  
+Fetches a role by a specified field and attaches all associated administrators.
 
-**Arguments:**  
-- `field_name: str` – Database column to filter by.  
-- `value: str` – Value to match in the specified column.  
+**Arguments:**
 
-**Returns:**  
-- `Role | None` [<sub>ref&nbsp;</sub>](#Role) – The matched role object with its assigned administrators, or `None` if not found.  
+-   `field_name: str` – Database column to filter by.
+-   `value: str` – Value to match in the specified column.
+
+**Returns:**
+
+-   `Role | None` [<sub>ref&nbsp;</sub>](#Role) – The matched role object with its assigned administrators, or `None` if not found.
 
 ---
 
 #### `get_role_by_name`
 
-Fetches a role by its **name**.  
+Fetches a role by its **name**.
 
-**Arguments:**  
-- `name: str` – The role name.  
+**Arguments:**
 
-**Returns:**  
-- `Role | None` [<sub>ref&nbsp;</sub>](#Role) – The matched role object.  
+-   `name: str` – The role name.
+
+**Returns:**
+
+-   `Role | None` [<sub>ref&nbsp;</sub>](#Role) – The matched role object.
 
 ---
 
 #### `get_role_by_uuid`
 
-Fetches a role by its **UUID**.  
+Fetches a role by its **UUID**.
 
-**Arguments:**  
-- `uuid: str` – The UUID of the role.  
+**Arguments:**
 
-**Returns:**  
-- `Role | None` [<sub>ref&nbsp;</sub>](#Role) – The matched role object.  
+-   `uuid: str` – The UUID of the role.
+
+**Returns:**
+
+-   `Role | None` [<sub>ref&nbsp;</sub>](#Role) – The matched role object.
 
 ---
 
 #### `get_all_roles`
 
-Fetches all roles and attaches administrators assigned to each role.  
+Fetches all roles and attaches administrators assigned to each role.
 
-**Returns:**  
-- `dict[UUID, Role]` [<sub>ref&nbsp;</sub>](#Role) – A dictionary mapping role UUIDs to role objects with administrators.  
+**Returns:**
+
+-   `dict[UUID, Role]` [<sub>ref&nbsp;</sub>](#Role) – A dictionary mapping role UUIDs to role objects with administrators.
 
 ---
 
 #### `verify_role_integrity`
- 
-Verifies that all assigned roles together cover the full set of system permissions.  
 
-**Arguments:**  
-- `cursor: Cursor` – Database cursor to execute role queries.  
+Verifies that all assigned roles together cover the full set of system permissions.
 
-**Returns:**  
-- `bool` – `True` if permission integrity is maintained, otherwise `False`.  
+**Arguments:**
+
+-   `cursor: Cursor` – Database cursor to execute role queries.
+
+**Returns:**
+
+-   `bool` – `True` if permission integrity is maintained, otherwise `False`.
 
 ---
 
 #### `grant_role_to_user`
 
-Grants a role to an administrator user if the logged-in user has sufficient permissions.  
+Grants a role to an administrator user if the logged-in user has sufficient permissions.
 
-**Arguments:**  
-- `logged_in_user: AnyUser` [<sub>ref&nbsp;</sub>](#AnyUser) – The administrator performing the action.  
-- `role_uuid: UUID` – The UUID of the role to grant.  
-- `user_uuid: UUID` – The UUID of the administrator receiving the role.  
+**Arguments:**
 
-**Raises:**  
-- `HTTPException(400)` – If the role or administrator does not exist.  
-- `HTTPException(403)` – If the logged-in user lacks permissions for this role.  
+-   `logged_in_user: AnyUser` [<sub>ref&nbsp;</sub>](#AnyUser) – The administrator performing the action.
+-   `role_uuid: UUID` – The UUID of the role to grant.
+-   `user_uuid: UUID` – The UUID of the administrator receiving the role.
+
+**Raises:**
+
+-   `HTTPException(400)` – If the role or administrator does not exist.
+-   `HTTPException(403)` – If the logged-in user lacks permissions for this role.
 
 ---
 
 #### `revoke_role_from_user`
 
-Revokes a role from an administrator user, ensuring that permission integrity is maintained.  
+Revokes a role from an administrator user, ensuring that permission integrity is maintained.
 
-**Arguments:**  
-- `logged_in_user: AnyUser` [<sub>ref&nbsp;</sub>](#AnyUser) – The administrator performing the action.  
-- `role_uuid: UUID` – The UUID of the role to revoke.  
-- `administrator_uuid: UUID` – The UUID of the administrator losing the role.  
+**Arguments:**
 
-**Raises:**  
-- `HTTPException(400)` – If the role or administrator does not exist, or revocation would break permission integrity.  
-- `HTTPException(403)` – If the logged-in user lacks permissions for this role.   
+-   `logged_in_user: AnyUser` [<sub>ref&nbsp;</sub>](#AnyUser) – The administrator performing the action.
+-   `role_uuid: UUID` – The UUID of the role to revoke.
+-   `administrator_uuid: UUID` – The UUID of the administrator losing the role.
+
+**Raises:**
+
+-   `HTTPException(400)` – If the role or administrator does not exist, or revocation would break permission integrity.
+-   `HTTPException(403)` – If the logged-in user lacks permissions for this role.
 
 ---
 
 #### `update_user_roles`
 
-Updates a user’s assigned roles, adding new roles and removing old ones as necessary. This function grants and revokes roles one at a time to ensure that permission integrity is maintained 
+Updates a user’s assigned roles, adding new roles and removing old ones as necessary. This function grants and revokes roles one at a time to ensure that permission integrity is maintained
 
-**Arguments:**  
-- `logged_in_user: AnyUser` [<sub>ref&nbsp;</sub>](#AnyUser) – The administrator performing the update.  
-- `user_uuid: UUID` – The UUID of the user whose roles are being updated.  
-- `old_roles: set[UUID] | list[UUID]` – Current roles of the user.  
-- `new_roles: set[UUID] | list[UUID]` – Desired roles of the user.  
+**Arguments:**
+
+-   `logged_in_user: AnyUser` [<sub>ref&nbsp;</sub>](#AnyUser) – The administrator performing the update.
+-   `user_uuid: UUID` – The UUID of the user whose roles are being updated.
+-   `old_roles: set[UUID] | list[UUID]` – Current roles of the user.
+-   `new_roles: set[UUID] | list[UUID]` – Desired roles of the user.
 
 ---
+
 </details>
 </details>
 <details open>
@@ -888,34 +1000,40 @@ _This module is responsible for providing authentication to the application. It 
 </summary>
 
 #### `Token`
+
 Represents a JWT token string retrieved from an OAuth2 password bearer scheme. Used as a dependency in FastAPI routes to automatically extract the token from requests.
 
-**Type:**  `Type Alias / Dependency`
+**Type:** `Type Alias / Dependency`
 
-**Type Details:**  
-- `str` – The token string extracted from the request header using `Depends(oauth2_scheme)`.
+**Type Details:**
+
+-   `str` – The token string extracted from the request header using `Depends(oauth2_scheme)`.
 
 ---
 
 #### `TokenTypes`
+
 Specifies the type of token.
 
-**Type:**  `Literal`
+**Type:** `Literal`
 
-**Values:**  
-- `'access'` – Represents an access token.  
-- `'refresh'` – Represents a refresh token.
+**Values:**
+
+-   `'access'` – Represents an access token.
+-   `'refresh'` – Represents a refresh token.
 
 ---
 
 #### `Tokens`
+
 Represents a pair of JWT tokens (access and refresh) issued for a user.
 
-**Type:**  `Pydantic Model`
+**Type:** `Pydantic Model`
 
-**Fields:**  
-- `access_token: Token` [<sub>(ref)&nbsp;</sub>](#token) – The access token string.  
-- `refresh_token: Token` [<sub>(ref)&nbsp;</sub>](#token) – The refresh token string.
+**Fields:**
+
+-   `access_token: Token` [<sub>(ref)&nbsp;</sub>](#token) – The access token string.
+-   `refresh_token: Token` [<sub>(ref)&nbsp;</sub>](#token) – The refresh token string.
 
 ---
 
@@ -929,209 +1047,228 @@ Represents a pair of JWT tokens (access and refresh) issued for a user.
 </summary>
 
 #### `validate_user_token`
-  
+
 Validates a user token to ensure it matches the expected type and is not expired.
 
-**Arguments:**  
-- `token: Token` [<sub>(ref)&nbsp;</sub>](#token) – The token object to validate.  
-- `token_type: TokenTypes` [<sub>(ref)&nbsp;</sub>](#tokentypes) – The type of token expected (e.g., access, refresh).
+**Arguments:**
 
-**Returns:**  
-- `AnyUser` [<sub>(ref)&nbsp;</sub>](#anyuser) – The authenticated user object if the token is valid.
+-   `token: Token` [<sub>(ref)&nbsp;</sub>](#token) – The token object to validate.
+-   `token_type: TokenTypes` [<sub>(ref)&nbsp;</sub>](#tokentypes) – The type of token expected (e.g., access, refresh).
 
-**Raises:**  
-- `InvalidTokenError` – If the token didn't match the expected type.  
-- `CredentialsException` – If the token is expired or invalid.
+**Returns:**
+
+-   `AnyUser` [<sub>(ref)&nbsp;</sub>](#anyuser) – The authenticated user object if the token is valid.
+
+**Raises:**
+
+-   `InvalidTokenError` – If the token didn't match the expected type.
+-   `CredentialsException` – If the token is expired or invalid.
 
 ---
 
 #### `authenticate_user`
 
-  
 Authenticates a user by verifying their username and password.
 
-**Arguments:**  
-- `username: str` – The username of the user.  
-- `password: str` – The password to verify.
+**Arguments:**
 
-**Returns:**  
-- `AnyUser` [<sub>(ref)&nbsp;</sub>](#anyuser) – The authenticated user object if credentials are correct.  
-- `False` – If the credentials are invalid.
+-   `username: str` – The username of the user.
+-   `password: str` – The password to verify.
+
+**Returns:**
+
+-   `AnyUser` [<sub>(ref)&nbsp;</sub>](#anyuser) – The authenticated user object if credentials are correct.
+-   `False` – If the credentials are invalid.
 
 ---
 
 #### `get_authenticated_user`
 
-  
 Retrieves the authenticated user from an access token.
 
-**Arguments:**  
-- `token: Token` [<sub>(ref)&nbsp;</sub>](#token) – The access token of the user.
+**Arguments:**
 
-**Returns:**  
-- `AnyUser` [<sub>(ref)&nbsp;</sub>](#anyuser) – The authenticated user object if the token is valid.
+-   `token: Token` [<sub>(ref)&nbsp;</sub>](#token) – The access token of the user.
 
-**Raises:**  
-- `CredentialsException` – If the token is invalid or expired.  
-- `InvalidTokenError` – If the token didn't match the expected type.  
+**Returns:**
+
+-   `AnyUser` [<sub>(ref)&nbsp;</sub>](#anyuser) – The authenticated user object if the token is valid.
+
+**Raises:**
+
+-   `CredentialsException` – If the token is invalid or expired.
+-   `InvalidTokenError` – If the token didn't match the expected type.
 
 ---
 
 #### `get_authenticated_administrator`
 
-  
 Retrieves the authenticated administrator from an access token and ensures the user has administrative privileges.
 
-**Arguments:**  
-- `token: Token` [<sub>(ref)&nbsp;</sub>](#token) – The access token of the user.
+**Arguments:**
 
-**Returns:**  
-- `Administrator` [<sub>(ref)&nbsp;</sub>](#administrator) – The administrator user object if authentication and authorization succeed.
+-   `token: Token` [<sub>(ref)&nbsp;</sub>](#token) – The access token of the user.
 
-**Raises:**  
-- `CredentialsException` – If the token is invalid or expired.  
-- `InvalidTokenError` – If the token didn't match the expected type.  
-- `HTTPException` – If the user does not have administrative permissions (status code 403).
+**Returns:**
+
+-   `Administrator` [<sub>(ref)&nbsp;</sub>](#administrator) – The administrator user object if authentication and authorization succeed.
+
+**Raises:**
+
+-   `CredentialsException` – If the token is invalid or expired.
+-   `InvalidTokenError` – If the token didn't match the expected type.
+-   `HTTPException` – If the user does not have administrative permissions (status code 403).
 
 ---
 
 #### `get_user_from_refresh_token`
 
-  
 Retrieves the authenticated user from a refresh token.
 
-**Arguments:**  
-- `token: Token` [<sub>(ref)&nbsp;</sub>](#token) – The refresh token of the user.
+**Arguments:**
 
-**Returns:**  
-- `AnyUser` [<sub>(ref)&nbsp;</sub>](#anyuser) – The authenticated user object if the refresh token is valid.
+-   `token: Token` [<sub>(ref)&nbsp;</sub>](#token) – The refresh token of the user.
 
-**Raises:**  
-- `CredentialsException` – If the token is invalid or expired.  
-- `InvalidTokenError` – If the token didn't match the expected type.  
+**Returns:**
+
+-   `AnyUser` [<sub>(ref)&nbsp;</sub>](#anyuser) – The authenticated user object if the refresh token is valid.
+
+**Raises:**
+
+-   `CredentialsException` – If the token is invalid or expired.
+-   `InvalidTokenError` – If the token didn't match the expected type.
 
 ---
 
 #### `verify_password`
 
-  
 Verifies whether a plain-text password matches a hashed password.
 
-**Arguments:**  
-- `plain_password: str` – The plain-text password to verify.  
-- `hashed_password: str` – The hashed password to compare against.
+**Arguments:**
 
-**Returns:**  
-- `bool` – `True` if the password matches, otherwise `False`.
+-   `plain_password: str` – The plain-text password to verify.
+-   `hashed_password: str` – The hashed password to compare against.
+
+**Returns:**
+
+-   `bool` – `True` if the password matches, otherwise `False`.
 
 ---
 
 #### `hash_password`
 
-  
 Hashes a plain-text password using the configured password hashing context.
 
-**Arguments:**  
-- `plain_password: str` – The plain-text password to hash.
+**Arguments:**
 
-**Returns:**  
-- `str` – The securely hashed password.
+-   `plain_password: str` – The plain-text password to hash.
+
+**Returns:**
+
+-   `str` – The securely hashed password.
 
 ---
 
 #### `create_token`
 
-  
 Creates a JWT token of the specified type with the given payload and expiration time.
 
-**Arguments:**  
-- `type: TokenTypes` [<sub>(ref)&nbsp;</sub>](#tokentypes) – The type of token to create (e.g., access, refresh).  
-- `data: dict` – The payload data to include in the token.  
-- `expires_delta: timedelta` – The time duration after which the token will expire.
+**Arguments:**
 
-**Returns:**  
-- `Token` [<sub>(ref)&nbsp;</sub>](#token) – The encoded JWT token.
+-   `type: TokenTypes` [<sub>(ref)&nbsp;</sub>](#tokentypes) – The type of token to create (e.g., access, refresh).
+-   `data: dict` – The payload data to include in the token.
+-   `expires_delta: timedelta` – The time duration after which the token will expire.
+
+**Returns:**
+
+-   `Token` [<sub>(ref)&nbsp;</sub>](#token) – The encoded JWT token.
 
 ---
 
 #### `create_access_token`
 
-  
 Creates an access token with the given payload and expiration time.
 
-**Arguments:**  
-- `data: dict` – The payload data to include in the token.  
-- `expires_delta: timedelta` – The time duration after which the token will expire.
+**Arguments:**
 
-**Returns:**  
-- `Token` [<sub>(ref)&nbsp;</sub>](#token) – The encoded access token.
+-   `data: dict` – The payload data to include in the token.
+-   `expires_delta: timedelta` – The time duration after which the token will expire.
+
+**Returns:**
+
+-   `Token` [<sub>(ref)&nbsp;</sub>](#token) – The encoded access token.
 
 ---
 
 #### `create_refresh_token`
 
-  
 Creates a refresh token with the given payload and expiration time.
 
-**Arguments:**  
-- `data: dict` – The payload data to include in the token.  
-- `expires_delta: timedelta` – The time duration after which the token will expire.
+**Arguments:**
 
-**Returns:**  
-- `Token` [<sub>(ref)&nbsp;</sub>](#token) – The encoded refresh token.
+-   `data: dict` – The payload data to include in the token.
+-   `expires_delta: timedelta` – The time duration after which the token will expire.
+
+**Returns:**
+
+-   `Token` [<sub>(ref)&nbsp;</sub>](#token) – The encoded refresh token.
 
 ---
 
 #### `get_user_tokens`
 
-  
 Generates both access and refresh tokens for a given user.
 
-**Arguments:**  
-- `user: AnyUser` [<sub>(ref)&nbsp;</sub>](#anyuser) – The user for whom the tokens are being created.
+**Arguments:**
 
-**Returns:**  
-- `Tokens` [<sub>(ref)&nbsp;</sub>](#tokens) – An object containing `access_token` and `refresh_token`.
+-   `user: AnyUser` [<sub>(ref)&nbsp;</sub>](#anyuser) – The user for whom the tokens are being created.
+
+**Returns:**
+
+-   `Tokens` [<sub>(ref)&nbsp;</sub>](#tokens) – An object containing `access_token` and `refresh_token`.
 
 ---
 
 #### `is_token_of_type`
 
-  
 Checks whether a JWT payload corresponds to a specific token type.
 
-**Arguments:**  
-- `payload: dict` – The decoded JWT payload.  
-- `token_type: TokenTypes` [<sub>(ref)&nbsp;</sub>](#tokentypes) – The type to check against (e.g., access, refresh).
+**Arguments:**
 
-**Returns:**  
-- `bool` – `True` if the payload matches the token type, otherwise `False`.
+-   `payload: dict` – The decoded JWT payload.
+-   `token_type: TokenTypes` [<sub>(ref)&nbsp;</sub>](#tokentypes) – The type to check against (e.g., access, refresh).
+
+**Returns:**
+
+-   `bool` – `True` if the payload matches the token type, otherwise `False`.
 
 ---
 
 #### `is_access_token`
 
-  
 Determines whether a JWT payload is an access token.
 
-**Arguments:**  
-- `payload: dict` – The decoded JWT payload.
+**Arguments:**
 
-**Returns:**  
-- `bool` – `True` if the payload is an access token, otherwise `False`.
+-   `payload: dict` – The decoded JWT payload.
+
+**Returns:**
+
+-   `bool` – `True` if the payload is an access token, otherwise `False`.
 
 ---
 
 #### `is_refresh_token`
 
-  
 Determines whether a JWT payload is a refresh token.
 
-**Arguments:**  
-- `payload: dict` – The decoded JWT payload.
+**Arguments:**
 
-**Returns:**  
-- `bool` – `True` if the payload is a refresh token, otherwise `False`.
+-   `payload: dict` – The decoded JWT payload.
+
+**Returns:**
+
+-   `bool` – `True` if the payload is a refresh token, otherwise `False`.
 
 ---
 
@@ -1146,46 +1283,46 @@ Determines whether a JWT payload is a refresh token.
 
 #### `DependsOnAdministrativeAuthentication`
 
-**Type:**  `Annotated Type`
+**Type:** `Annotated Type`
 
-  
 Dependency annotation for FastAPI routes that require administrator authentication.
 
 **Returns:**  
 `Administrator` [<sub>(ref)&nbsp;</sub>](#administrator) – The authenticated administrator object.
 
-**Raises:**  
-- `HTTPException` – If the user is not an administrator or token validation fails.
+**Raises:**
+
+-   `HTTPException` – If the user is not an administrator or token validation fails.
 
 ---
 
 #### `DependsOnAuthentication`
 
-**Type:**  `Annotated Type`
+**Type:** `Annotated Type`
 
-  
 Dependency annotation for FastAPI routes that require user authentication.
 
 **Returns:**  
 `AnyUser` [<sub>(ref)&nbsp;</sub>](#anyuser) – The authenticated user object.
 
-**Raises:**  
-- `CredentialsException` – If token validation fails.
+**Raises:**
+
+-   `CredentialsException` – If token validation fails.
 
 ---
 
 #### `DependsOnRefreshToken`
 
-**Type:**  `Annotated Type`
+**Type:** `Annotated Type`
 
-  
 Dependency annotation for FastAPI routes that require a valid refresh token.
 
 **Returns:**  
 `AnyUser` [<sub>(ref)&nbsp;</sub>](#anyuser) – The authenticated user object associated with the refresh token.
 
-**Raises:**  
-- `CredentialsException` – If token validation fails. 
+**Raises:**
+
+-   `CredentialsException` – If token validation fails.
 
 ---
 
@@ -1193,3 +1330,120 @@ Dependency annotation for FastAPI routes that require a valid refresh token.
 
 </details>
 
+</details>
+</details>
+<details open>
+<summary>
+
+## Postgresql Module
+
+_This module is responsible for managing PostgreSQL database interactions using a connection pool.  
+It provides functions to execute queries and return results as raw dictionaries or validated Pydantic models._
+
+</summary>
+
+<details open>
+<summary>
+
+### Functions
+
+</summary>
+
+#### `select_one`
+
+Executes a `SELECT` query and returns the first row.
+
+**Arguments:**
+
+-   `query: str` – The SQL query string.
+-   `params: Params | None` – Query parameters for substitution (optional).
+
+**Returns:**
+
+-   `dict[str, any] | None` – The first row of the result as a dictionary, or `None` if no rows were found.
+
+---
+
+#### `select_rows`
+
+Executes a `SELECT` query and returns all rows.
+
+**Arguments:**
+
+-   `query: str` – The SQL query string.
+-   `params: Params | None` – Query parameters for substitution (optional).
+
+**Returns:**
+
+-   `list[dict[str, any]]` – A list of result rows as dictionaries.
+
+---
+
+#### `select_single_field`
+
+Executes a `SELECT` query and extracts values from a single column.
+
+**Arguments:**
+
+-   `key_name: str` – The column name whose values should be extracted.
+-   `query: str` – The SQL query string.
+-   `params: Params | None` – Query parameters for substitution (optional).
+
+**Returns:**
+
+-   `list[any]` – A list of values from the specified column.
+
+---
+
+#### `select_schema`
+
+Executes a `SELECT` query and validates each row against a given Pydantic model.
+
+**Arguments:**
+
+-   `model: Type[T]` – The Pydantic model class for validation.
+-   `query: str` – The SQL query string.
+-   `params: Params | None` – Query parameters for substitution (optional).
+
+**Returns:**
+
+-   `list[T]` – A list of validated Pydantic model instances.
+
+---
+
+#### `select_schema_dict`
+
+Executes a `SELECT` query, validates each row against a Pydantic model, and maps them by a key.
+
+**Arguments:**
+
+-   `model: Type[T]` – The Pydantic model class for validation.
+-   `key_name: str` – The column name to use as dictionary keys.
+-   `query: str` – The SQL query string.
+-   `params: Params | None` – Query parameters for substitution (optional).
+
+**Returns:**
+
+-   `dict[str, T]` – A dictionary mapping the given column’s values to validated Pydantic model instances.
+
+---
+
+#### `select_schema_one`
+
+Executes a `SELECT` query and validates the first row against a given Pydantic model.
+
+**Arguments:**
+
+-   `model: Type[T]` – The Pydantic model class for validation.
+-   `query: str` – The SQL query string.
+-   `params: Params | None` – Query parameters for substitution (optional).
+
+**Returns:**
+
+-   `Optional[T]` – A validated Pydantic model instance if a row exists, otherwise `None`.
+
+---
+
+</details>
+
+</details>
