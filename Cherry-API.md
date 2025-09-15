@@ -9,8 +9,13 @@ Cherry API is a core component of the CVMS Stack, serving as an intermediate lay
     -   [Users Module](#Users-Module)
         -   [Models](#models)
         -   [Functions](#functions)
-    -   [Authentication Module](#Authentication-Module) - [Models](#models-1) - [Functions](#functions-1) - [Dependency Annotations](#dependency-annotations)
-        <br/><br/>
+    -   [Authentication Module](#Authentication-Module)
+        -   [Models](#models-1)
+        -   [Functions](#functions-1)
+        -   [Dependency Annotations](#dependency-annotations)
+    -   [Postgresql Module](#postgresql-module)
+        -   [Functions](#functions-2)
+            <br/><br/>
 
 # Technologies
 
