@@ -73,6 +73,18 @@ It is recommended to avoid importing entire modules to prevent circular import i
 <details open>
 <summary>
 
+## Endpoints Module
+_This module initiates endpoints in the application on import. It's directly referenced in the application's initialization module._ 
+
+</summary>
+
+Documentation regarding application's endpoints is automatically provided by the FastAPI's swagger at &lt;domain&gt;/api/docs. 
+
+</details>
+
+<details open>
+<summary>
+
 ## Users Module
 
 _This module is responsible for retrieving and managing user data._
