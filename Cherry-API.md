@@ -17,7 +17,7 @@ Cherry API is a core component of the CVMS Stack, serving as an intermediate lay
     -   [Postgresql Module](#postgresql-module)
         -   [Functions](#functions-2)
     -   [Machines Module](#machines-module)
-        -   [Modesls](#models-2)
+        -   [Models](#models-2)
         -   [Functions](#functions-3)
             <br/><br/>
 
