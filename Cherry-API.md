@@ -6,6 +6,7 @@ Cherry API is a core component of the CVMS Stack, serving as an intermediate lay
 -   [Technologies used](#Technologies)
 -   [Structure](#Structure)
 -   [Documentation](#Documentation)
+    -   [Endpoints Module](#endpoints-module)
     -   [Users Module](#Users-Module)
         -   [Models](#models)
         -   [Functions](#functions)
@@ -15,6 +16,7 @@ Cherry API is a core component of the CVMS Stack, serving as an intermediate lay
         -   [Dependency Annotations](#dependency-annotations)
     -   [Postgresql Module](#postgresql-module)
         -   [Functions](#functions-2)
+    -   [Machines Module](#machines-module)
             <br/><br/>
 
 # Technologies
@@ -78,7 +80,7 @@ _This module initiates endpoints in the application on import. It's directly ref
 
 </summary>
 
-Documentation regarding application's endpoints is automatically provided by the FastAPI's swagger at &lt;domain&gt;/api/docs. 
+Documentation regarding application's endpoints is automatically provided by the FastAPI's swagger at `<domain>/api/docs`. 
 
 </details>
 
@@ -1462,5 +1464,293 @@ Executes a `SELECT` query and validates the first row against a given Pydantic m
 ---
 
 </details>
+<details>
+
+<summary>
+
+## Machines Module
+
+_This module provides required machine state retrieval functions as well as state management functions such as starting, stopping, creation, deletion, modification of the machines. 
+
+</summary>
+
+<details open>
+
+<summary>
+
+### Models
+
+</summary>
+
+#### `MachineData`
+
+Parent class containing properties required for every machine request.
+
+**Type:**  `Pydantic Model`
+
+**Fields:**  
+- `uuid: UUID` – Unique identifier for the machine.  
+- `group: str | None` – Group to which the machine belongs (e.g., `"desktop"`, `"server"`).  
+- `group_member_id: int | None` – Unique identifier for the machine within its group.  
+- `owner: AdministratorInDB | None` – Administrator who owns the machine.  
+- `assigned_clients: dict[UUID, ClientInDB]` – Mapping of assigned clients by UUID.  
+- `port: int | None` – Transport layer port used by the VM.  
+- `domain: str | None` – Proxy domain for the VM’s Apache Guacamole site.
+
+---
+
+#### `MachineState`
+
+Extends [MachineData](#machinedata) with runtime state information.  
+This data is typically requested at short intervals (1–3 seconds) when displaying live machine status.
+
+**Type:**  `Pydantic Model`
+
+**Fields:**  
+- `active: bool` – Whether the machine is online.  
+- `loading: bool` – Whether the machine is in a transitional state between offline and online.  
+- `active_connections: list | None` – List of active client IP addresses (if available).  
+- `cpu: int` – CPU usage percentage (`0–100`).  
+- `ram_max: int | None` – Total assigned RAM (in MiB).  
+- `ram_used: int | None` – Currently used RAM (in MiB).  
+- `uptime: int | None` – Machine uptime (in seconds).
+
+---
+
+#### `MachineMetadata`
+
+Represents metadata associated with a machine.
+
+**Type:**  `Pydantic Model`
+
+**Fields:**  
+- `tag: str` – Metadata key.  
+- `value: str` – Metadata value.
+
+---
+
+#### `MachineDisk`
+
+Represents a disk assigned to a virtual machine.
+
+**Type:**  `Pydantic Model`
+
+**Fields:**  
+- `name: str` – Disk name.  
+- `filepath: str` – Filesystem path to the disk.  
+- `size: int` – Disk size in MiB.  
+- `type: Literal["raw", "qcow2", "qed", "qcow", "luks", "vdi", "vmdk", "vpc", "vhdx"]` – Disk type/format.
+
+---
+
+#### `MachineNetworkInterfaces`
+
+Represents a network interface assigned to a virtual machine.
+
+**Type:**  `Pydantic Model`
+
+**Fields:**  
+- `name: str` – Network interface name.
+
+---
+
+#### `MachineParameters`
+
+Parent class containing parameters required to create a machine.
+
+**Type:**  `Pydantic Model`
+
+**Fields:**  
+- `name: str` – Unique machine name within a host (UUID + title).  
+- `title: str` – Short description of the machine (no newlines allowed).  
+- `description: Optional[str]` – Optional longer description of the machine.  
+- `metadata: list[MachineMetadata]` – List of machine metadata entries (tag + value).  
+- `ram: int` – Amount of RAM assigned to the VM (in MiB).  
+- `vcpu: int` – Number of virtual CPUs assigned to the VM.  
+- `os_type: str` – Operating system type.  
+- `disks: list[MachineDisk]` – List of disks assigned to the VM.  
+- `username: str` – Privileged user’s username.  
+- `password: str` – Hash of the privileged user’s password.  
+- `network_interfaces: list[MachineNetworkInterfaces]` – List of assigned network interfaces.
+
+---
+
+<details>
+
+<summary>
+
+## Functions
+
+</summary>
+
+#### `get_machine_owner`
+
+Retrieves the administrator who owns a given machine.
+
+**Arguments:**  
+- `machine_uuid: UUID` – UUID of the machine.
+
+**Returns:**  
+- `AdministratorInDB | None` – The owner of the machine, or `None` if not found.
+
+---
+
+#### `get_clients_assigned_to_machine`
+
+Retrieves clients assigned to a given machine.
+
+**Arguments:**  
+- `machine_uuid: UUID` – UUID of the machine.
+
+**Returns:**  
+- `dict[UUID, ClientInDB]` – A mapping of client UUIDs to their database entries.
+
+---
+
+#### `get_user_machine_uuids`
+
+Retrieves all machine UUIDs owned by a given administrator.
+
+**Arguments:**  
+- `owner_uuid: UUID` – UUID of the administrator.
+
+**Returns:**  
+- `list[UUID]` – List of machine UUIDs owned by the user.
+
+---
+
+#### `check_machine_ownership`
+
+Checks whether a user is the owner of a specific machine.
+
+**Arguments:**  
+- `machine_uuid: UUID` – UUID of the machine.  
+- `user_uuid: UUID` – UUID of the user.
+
+**Returns:**  
+- `bool` – `True` if the user owns the machine, otherwise `False`.
+
+---
+
+#### `get_element_from_machine_xml`
+
+Parses a libvirt domain’s XML and retrieves a nested element.
+
+**Arguments:**  
+- `machine: libvirt.virDomain` – The virtual machine object.  
+- `*tags: str` – A sequence of XML tag paths.
+
+**Returns:**  
+- `ElementTree.Element | None` – The found element, or `None` if not found.
+
+---
+
+#### `get_element_from_machine_xml_as_text`
+
+Retrieves the text content of a nested XML element in a libvirt domain.
+
+**Arguments:**  
+- `machine: libvirt.virDomain` – The virtual machine object.  
+- `*tags: str` – A sequence of XML tag paths.
+
+**Returns:**  
+- `str | None` – The element’s text, or `None` if not found.
+
+---
+
+#### `get_machine_data`
+
+Retrieves machine metadata from libvirt and database sources.
+
+**Arguments:**  
+- `machine: libvirt.virDomain` – The virtual machine object.
+
+**Returns:**  
+- `MachineData` – A data model containing machine details (UUID, owner, group, clients, port, etc.).
+
+---
+
+#### `get_machine_data_by_uuid`
+
+Fetches machine data using its UUID.
+
+**Arguments:**  
+- `uuid: UUID` – UUID of the machine.
+
+**Returns:**  
+- `MachineData | None` – The machine data if found, otherwise `None`.
+
+**Raises:**  
+- `HTTPException (503)` – If the libvirt service is unavailable.
+
+---
+
+#### `get_all_machines`
+
+Retrieves all machines from libvirt.
+
+**Returns:**  
+- `dict[UUID, MachineData]` – Mapping of machine UUIDs to their data models.
+
+**Raises:**  
+- `HTTPException (503)` – If the libvirt service is unavailable.
+
+---
+
+#### `get_user_machines`
+
+Retrieves all machines owned by a given administrator.
+
+**Arguments:**  
+- `owner_uuid: UUID` – UUID of the administrator.
+
+**Returns:**  
+- `dict[UUID, MachineData]` – Mapping of machine UUIDs to their data models.
+
+---
+
+#### `get_machine_state`
+
+Retrieves the runtime state of a virtual machine.
+
+**Arguments:**  
+- `machine: libvirt.virDomain` – The virtual machine object.
+
+**Returns:**  
+- `MachineState` – A validated model containing state details (online status, CPU, RAM, uptime, etc.).
+
+---
+
+#### `fetch_machine_state`
+
+Fetches the runtime state of multiple machines by UUID.
+
+**Arguments:**  
+- `machine_uuids: list[UUID]` – List of machine UUIDs.
+
+**Returns:**  
+- `dict[UUID, MachineState]` – Mapping of UUIDs to their runtime states.
+
+---
+
+#### `check_machine_existence`
+
+Checks whether a machine exists in libvirt.
+
+**Arguments:**  
+- `uuid: UUID` – UUID of the machine.
+
+**Returns:**  
+- `bool` – `True` if the machine exists, otherwise `False`.
+
+---
+
+</details>
+
+</details>
+
+</details>
+
+
 
 </details>
