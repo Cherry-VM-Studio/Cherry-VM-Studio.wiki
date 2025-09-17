@@ -17,6 +17,8 @@ Cherry API is a core component of the CVMS Stack, serving as an intermediate lay
     -   [Postgresql Module](#postgresql-module)
         -   [Functions](#functions-2)
     -   [Machines Module](#machines-module)
+        -   [Modesls](#models-2)
+        -   [Functions](#functions-3)
             <br/><br/>
 
 # Technologies
@@ -1464,6 +1466,7 @@ Executes a `SELECT` query and validates the first row against a given Pydantic m
 ---
 
 </details>
+</details>
 <details>
 
 <summary>
@@ -1744,8 +1747,6 @@ Checks whether a machine exists in libvirt.
 - `bool` – `True` if the machine exists, otherwise `False`.
 
 ---
-
-</details>
 
 </details>
 
