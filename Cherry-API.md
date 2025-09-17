@@ -1473,7 +1473,7 @@ Executes a `SELECT` query and validates the first row against a given Pydantic m
 
 ## Machines Module
 
-_This module provides required machine state retrieval functions as well as state management functions such as starting, stopping, creation, deletion, modification of the machines. 
+_This module provides required machine state retrieval functions as well as state management functions such as starting, stopping, creation, deletion, modification of the machines._
 
 </summary>
 
