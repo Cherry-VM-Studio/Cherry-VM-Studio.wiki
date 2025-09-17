@@ -1467,7 +1467,7 @@ Executes a `SELECT` query and validates the first row against a given Pydantic m
 
 </details>
 </details>
-<details>
+<details open>
 
 <summary>
 
@@ -1578,7 +1578,7 @@ Parent class containing parameters required to create a machine.
 
 ---
 
-<details>
+<details open>
 
 <summary>
 
