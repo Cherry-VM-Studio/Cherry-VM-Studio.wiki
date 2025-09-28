@@ -1083,7 +1083,6 @@ Validates a user token to ensure it matches the expected type and is not expired
 
 **Raises:**
 
--   `InvalidTokenError` – If the token didn't match the expected type.
 -   `CredentialsException` – If the token is expired or invalid.
 
 ---
