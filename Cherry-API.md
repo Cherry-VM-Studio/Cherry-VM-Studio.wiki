@@ -708,7 +708,7 @@ Creates a new user (administrator or client), inserting them into the database w
 
 **Returns:**
 
--   `AdministratorInDB | ClientInDB` [<sub>ref</sub>](#anyuserindb) – The created user record.
+-   `AnyUser` [<sub>ref</sub>](#anyuser) – The created user record.
 
 ---
 
@@ -724,7 +724,7 @@ Modifies an existing user’s data (username, email, name, surname, roles, or gr
 
 **Returns:**
 
--   `AnyUser | None` [<sub>ref</sub>](#anyuser) – The updated user object, or `None` if not found.
+-   `AnyUser` [<sub>ref</sub>](#anyuser) – The updated user object, or `None` if not found.
 
 ---
 
@@ -924,7 +924,7 @@ Fetches a role by its **UUID**.
 
 **Arguments:**
 
--   `uuid: str` – The UUID of the role.
+-   `uuid: UUID` – The UUID of the role.
 
 **Returns:**
 
