@@ -422,7 +422,7 @@ Represents filter parameters for querying users.
 
 #### `is_admin`
 
-Checks whether a given user has an administrator account type.
+Checks whether a given user has an administrator account type. Acts as a type guard: True indicates `user` is an Administrator [<sub>ref</sub>](#administrator).
 
 **Arguments:**
 
@@ -436,7 +436,8 @@ Checks whether a given user has an administrator account type.
 
 #### `is_client`
 
-Checks whether a given user has a client account type.
+Checks whether a given user has a client account type. Acts as a type guard: True indicates `user` is a Client [<sub>ref</sub>](#client).
+
 
 **Arguments:**
 
@@ -526,7 +527,7 @@ Ensures that the combined permissions of all assigned roles add up to the full p
 
 **Arguments:**
 
--   `assigned_roles: RoleInDB` [<sub>ref</sub>](#roleindb) – A collection of roles assigned to the user.
+-   `assigned_roles: list[RoleInDB]` [<sub>ref</sub>](#roleindb) – A collection of roles assigned to the user.
 
 **Returns:**
 
