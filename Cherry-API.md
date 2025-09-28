@@ -1725,15 +1725,15 @@ Retrieves the runtime state of a virtual machine.
 
 ---
 
-#### `fetch_machine_state`
+#### `get_machine_states_by_uuids`
 
 Fetches the runtime state of multiple machines by UUID.
 
 **Arguments:**  
-- `machine_uuids: list[UUID]` – List of machine UUIDs.
+- `machine_uuids: list[UUID] | set[UUID]` – List/Set of machine UUIDs.
 
 **Returns:**  
-- `dict[UUID, MachineState]` – Mapping of UUIDs to their runtime states.
+- `dict[UUID, MachineState]` – Mapping of UUIDs to their runtime states. If the machine doesn't respond it's ommited in the return dictionary.
 
 ---
 
