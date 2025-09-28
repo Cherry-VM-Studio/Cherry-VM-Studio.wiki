@@ -686,7 +686,7 @@ Deletes a user (administrator or client) by UUID. Ensures administrator role int
 
 **Arguments:**
 
--   `uuid: str` – The UUID of the user to delete.
+-   `uuid: UUID` – The UUID of the user to delete.
 
 **Returns:**
 
