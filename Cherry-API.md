@@ -19,6 +19,9 @@ Cherry API is a core component of the CVMS Stack, serving as an intermediate lay
     -   [Machines Module](#machines-module)
         -   [Models](#models-2)
         -   [Functions](#functions-3)
+    -   [WebSocket Module](#websocket-module)
+        -   [Models](#models-3)
+        -   [Service Classes](#service-classes)
             <br/><br/>
 
 # Technologies
@@ -1897,11 +1900,16 @@ Designed for unified handling of the WebSockets across the application. Implemen
 
 **Methods:**
 
-- `accept() -> None` (async) – Accepts the WebSocket connection.  
-- `close(code: int = 1000, reason: str | None = None) -> None` (async) – Closes the WebSocket connection with optional code and reason.  
-- `is_connected() -> bool` – Returns `True` if both application and client states are connected, otherwise `False`.  
-- `acknowledge(command: dict = {}) -> None` (async) – Sends an acknowledgment response for the command.  
-- `reject(command: dict = {}, reason: Exception | RaisedException | str | None = None) -> None` (async) – Sends a rejection response for the command with optional reason.
+- `accept() -> None` (async)<br/>
+    Accepts the WebSocket connection.  
+- `close(code: int = 1000, reason: str | None = None) -> None` (async) <br/>
+    Closes the WebSocket connection with optional code and reason.  
+- `is_connected() -> bool` <br/>
+    Returns `True` if both application and client states are connected, otherwise `False`.  
+- `acknowledge(command: dict = {}) -> None` (async)<br/>
+    Sends an acknowledgment response for the command.  
+- `reject(command: dict = {}, reason: Exception | RaisedException | str | None = None) -> None` (async)<br/>
+    Sends a rejection response for the command with optional reason.
 
 ---
 
@@ -1917,12 +1925,18 @@ Manages active WebSocket subscriptions and optionally broadcasts data to subscri
 - `broadcasting: bool` – Indicates whether a continuous broadcast loop is currently running.
 
 **Methods:**
-- `subscribe(websocket: WebSocket, resource_uuid: UUID) -> None` – Adds a WebSocket to the subscription list for a specific resource.  
-- `unsubscribe(websocket: WebSocket, resource_uuid: UUID) -> None` – Removes a WebSocket from a specific resource subscription.  
-- `set_subscriptions(websocket: WebSocket, resource_uuids: set[UUID]) -> None` – Sets all resource subscriptions for a WebSocket at once.  
-- `unsubscribe_from_all(websocket: WebSocket) -> None` – Removes a WebSocket from all subscriptions.  
-- `run_continuous_broadcast(intervalInSeconds) -> None` (async) – Starts broadcasting data at the given interval for all subscriptions. Skips if broadcasting is already in progress.
-- `stop_continous_broadcast() -> None` – Stops the continuous broadcasting loop.
+- `subscribe(websocket: WebSocket, resource_uuid: UUID) -> None`<br/> 
+    Adds a WebSocket to the subscription list for a specific resource.  
+- `unsubscribe(websocket: WebSocket, resource_uuid: UUID) -> None`<br/> 
+    Removes a WebSocket from a specific resource subscription.  
+- `set_subscriptions(websocket: WebSocket, resource_uuids: set[UUID]) -> None`<br/> 
+    Sets all resource subscriptions for a WebSocket at once.  
+- `unsubscribe_from_all(websocket: WebSocket) -> None`<br/> 
+    Removes a WebSocket from all subscriptions.  
+- `run_continuous_broadcast(intervalInSeconds) -> None` (async)<br/>
+    Starts broadcasting data at the given interval for all subscriptions. Skips if broadcasting is already in progress.
+- `stop_continous_broadcast() -> None`<br/> 
+    Stops the continuous broadcasting loop.
 
 </details>
 
