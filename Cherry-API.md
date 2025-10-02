@@ -1582,7 +1582,7 @@ Parent class containing parameters required to create a machine.
 
 <summary>
 
-## Functions
+### Functions
 
 </summary>
 
@@ -1749,9 +1749,183 @@ Checks whether a machine exists in libvirt.
 ---
 
 </details>
+<details open>
+
+<summary>
+
+## WebSocket Module
+
+_This module is responsible for unifying WebSockets across the entire application. It features handlers expanding on the WebSocket functionalities._
+
+</summary>
+
+<details open>
+
+<summary>
+
+### Models
+
+</summary>
+
+#### `Command`
+
+Represents a client message sent through the socket to the API; defines base parameters required for every message sent by the client.
+
+**Type:** `Pydantic Model`
+
+**Fields:**
+- `method: str` – Defines the command type e.g. "SUBSCRIPTION".
+- `access_token: str` – Valid authentication token.
+- `uuid: UUID` – A unique identifier of the message. The response will include the same UUID, allowing the client to match responses to the corresponding commands. If not provided, a random UUID will be generated.
+
+---
+
+#### `CommandData`
+
+Represents the data payload of a WebSocket command.
+
+**Type:** `Pydantic Model`
+
+**Fields:**
+- `method: str` – defines the command type e.g. "SUBSCRIPTION".
+- `uuid: UUID` – A unique identifier of the message. The response will include the same UUID, allowing the client to match responses to the corresponding commands. If not provided, a random UUID will be generated.
+
+---
+
+#### `ResponseMethods`
+
+Defines the possible WebSocket response methods.
+
+**Type:** `Literal`
+
+**Values:**
+- `"ACKNOWLEDGE"` – Indicates successful receipt or execution (similar to HTTP 200).  
+- `"REJECT"` – Indicates an error or invalid request (similar to HTTP 4XX codes).  
+- `"DATA"` – Response containing the data body.  
+
+
+---
+
+#### `Response`
+
+Represents a server message sent through the socket to the client(s); defines base parameters client should expect for every server response.
+
+**Type:** `Pydantic Model`
+
+**Fields:**
+- `method: ResponseMethods` [<sub>(ref)&nbsp;</sub>](#ResponseMethods) – Defines the response type.s
+- `uuid: UUID` – The UUID of the initial command from the client. If not provided, a random UUID will be generated.
+
+---
+
+#### `AcknowledgeResponse`
+
+Extends on the `Response` [<sub>(ref)&nbsp;</sub>](#Response) model - represents a ACKNOWLEDGE method response.
+
+**Type:** `Pydantic Model`
+
+**Fields:**
+- `method: Literal["ACKNOWLEDGE]` – Constant value.
+- `uuid: UUID` – The UUID of the initial command from the client. If not provided, a random UUID will be generated.
+- `command: CommandData` [<sub>(ref)&nbsp;</sub>](#CommandData) – represents the initial command
+
+---
+
+#### `RejectResponse`
+
+Extends on the `Response` [<sub>(ref)&nbsp;</sub>](#Response) model - represents a REJECT method response.
+
+**Type:** `Pydantic Model`
+
+**Fields:**
+- `method: Literal["REJECT]` – Constant value.
+- `reson: str` - Rejection reason if provided
+- `uuid: UUID` – The UUID of the initial command from the client. If not provided, a random UUID will be generated.
+- `command: CommandData` [<sub>(ref)&nbsp;</sub>](#CommandData) – represents the initial command
+
+---
+
+#### `DataResponse`
+
+Extends on the `Response` [<sub>(ref)&nbsp;</sub>](#Response) model - represents a DATA method response.
+
+**Type:** `Pydantic Model`
+
+**Fields:**
+- `method: Literal["DATA]` – Constant value.
+- `uuid: UUID` – The UUID of the initial command from the client. If not provided, a random UUID will be generated.
+- `body: dict | None` – Data response body.
+
+---
+
+#### `Subscription`
+
+Represents an active WebSocket subscription and its associated resources.
+
+**Type:** `Pydantic Model`
+
+**Fields:**
+- `websocket: WebSocket` – The active WebSocket connection.  
+- `resources: set[UUID]` – Set of subscribed resource identifiers. 
+
+---
+
+#### `SubscriptionsDict`
+
+Dictionary mapping WebSocket IDs to active subscriptions. The IDs are generated using the built-in python function: `id(websocket)`
+
+**Type:** `dict[int, Subscription]`
+
+---
 
 </details>
 
+<details open>
 
+<summary>
+
+### Service Classes
+
+</summary>
+
+#### `WebSocketHandler`
+
+Designed for unified handling of the WebSockets across the application. Implements methods for sending standaridized responses.
+
+**Fields:**
+- `websocket: WebSocket` - The handled WebSocket connection.
+
+**Methods:**
+
+- `accept() -> None` (async) – Accepts the WebSocket connection.  
+- `close(code: int = 1000, reason: str | None = None) -> None` (async) – Closes the WebSocket connection with optional code and reason.  
+- `is_connected() -> bool` – Returns `True` if both application and client states are connected, otherwise `False`.  
+- `acknowledge(command: dict = {}) -> None` (async) – Sends an acknowledgment response for the command.  
+- `reject(command: dict = {}, reason: Exception | RaisedException | str | None = None) -> None` (async) – Sends a rejection response for the command with optional reason.
+
+---
+
+#### `SubscriptionManager`
+
+Manages active WebSocket subscriptions and optionally broadcasts data to subscribed clients. Provides methods to subscribe/unsubscribe WebSockets from specific resources, manage all subscriptions, and control continuous broadcasting.
+
+**Extends:** `BaseModel`
+
+**Fields:**
+- `subscriptions: SubscriptionsDict` – Dictionary of active WebSocket subscriptions, keyed by WebSocket ID.  
+- `broadcast_data: Callable[[SubscriptionsDict], Any] | None` – Optional function called to broadcast data to all subscriptions.  
+- `broadcasting: bool` – Indicates whether a continuous broadcast loop is currently running.
+
+**Methods:**
+- `subscribe(websocket: WebSocket, resource_uuid: UUID) -> None` – Adds a WebSocket to the subscription list for a specific resource.  
+- `unsubscribe(websocket: WebSocket, resource_uuid: UUID) -> None` – Removes a WebSocket from a specific resource subscription.  
+- `set_subscriptions(websocket: WebSocket, resource_uuids: set[UUID]) -> None` – Sets all resource subscriptions for a WebSocket at once.  
+- `unsubscribe_from_all(websocket: WebSocket) -> None` – Removes a WebSocket from all subscriptions.  
+- `run_continuous_broadcast(intervalInSeconds) -> None` (async) – Starts broadcasting data at the given interval for all subscriptions. Skips if broadcasting is already in progress.
+- `stop_continous_broadcast() -> None` – Stops the continuous broadcasting loop.
+
+</details>
+
+</details>
 
 </details>
