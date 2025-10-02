@@ -1920,7 +1920,7 @@ Manages active WebSocket subscriptions and optionally broadcasts data to subscri
 **Extends:** `BaseModel`
 
 **Fields:**
-- `subscriptions: SubscriptionsDict` – Dictionary of active WebSocket subscriptions, keyed by WebSocket ID.  
+- `subscriptions: SubscriptionsDict` [<sub>(ref)&nbsp;</sub>](#subscriptionsdict) – Dictionary of active WebSocket subscriptions, keyed by WebSocket ID.  
 - `broadcast_data: Callable[[SubscriptionsDict], Any] | None` – Optional function called to broadcast data to all subscriptions.  
 - `broadcasting: bool` – Indicates whether a continuous broadcast loop is currently running.
 
