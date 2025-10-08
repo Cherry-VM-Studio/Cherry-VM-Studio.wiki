@@ -588,7 +588,7 @@ Retrieves an administrator from the database by a specific field and attaches th
 
 **Arguments:**
 
--   `field_name: str` – The name of the field to filter by.
+-   `field_name: Literal["uuid","username","email"]` – The name of the field to filter by.
 -   `value: str` – The field value to match.
 
 **Returns:**
@@ -603,7 +603,7 @@ Retrieves a client from the database by a specific field and attaches their grou
 
 **Arguments:**
 
--   `field_name: str` – The name of the field to filter by.
+-   `field_name: Literal["uuid","username","email"]` – The name of the field to filter by.
 -   `value: str` – The field value to match.
 
 **Returns:**
@@ -618,7 +618,7 @@ Retrieves any user (administrator or client) by a specific field.
 
 **Arguments:**
 
--   `field_name: str` – The name of the field to filter by.
+-   `field_name: Literal["uuid","username","email"]` – The name of the field to filter by.
 -   `value: str` – The field value to match.
 
 **Returns:**
