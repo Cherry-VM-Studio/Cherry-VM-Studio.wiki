@@ -311,7 +311,7 @@ Represents any user type in API responses.
 
 ---
 
-#### `CreatedGroup`
+#### `CreateGroupForm`
 
 Request model for creating a new group. Extends `Group` [<sub>(ref)&nbsp;</sub>](#group) and auto-generates a UUID on initialization.
 
@@ -837,7 +837,7 @@ Creates a new group and assigns clients to it.
 
 **Arguments:**
 
--   `group_data: CreatedGroup` – The group creation data.
+-   `group_data: CreateGroupForm` [<sub>(ref)&nbsp;</sub>](#creategroupform) – The group creation data.
 
 **Returns:**
 
