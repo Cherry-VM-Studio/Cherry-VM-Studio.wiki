@@ -15,13 +15,15 @@ Cherry API is a core component of the CVMS Stack, serving as an intermediate lay
         -   [Functions](#functions-1)
         -   [Dependency Annotations](#dependency-annotations)
     -   [Postgresql Module](#postgresql-module)
-        -   [Functions](#functions-2)
-    -   [Machines Module](#machines-module)
         -   [Models](#models-2)
+        -   [Functions](#functions-2)
+        -   [Service Classes](#service-classes)
+    -   [Machines Module](#machines-module)
+        -   [Models](#models-3)
         -   [Functions](#functions-3)
     -   [WebSocket Module](#websocket-module)
-        -   [Models](#models-3)
-        -   [Service Classes](#service-classes)
+        -   [Models](#models-4)
+        -   [Service Classes](#service-classes-1)
             <br/><br/>
 
 # Technologies
@@ -1367,6 +1369,38 @@ It provides functions to execute queries and return results as raw dictionaries 
 </summary>
 
 <details open>
+
+<summary>
+
+### Models
+
+</summary>
+
+#### `InvalidFieldNameException`
+
+Raised when attempting to query a field that is not allowed or does not exist in the table.
+
+**Extends:** `Exception`
+
+**Fields:**
+- `field_name: str` — The name of the invalid field that triggered the exception.
+
+---
+
+#### `RecordNotFoundException`
+
+Raised when a record with the specified UUID cannot be found in the database.
+
+**Extends:** `Exception`
+
+**Fields:**
+- `uuid: UUID` — The UUID of the record that was not found.
+
+
+</details>
+
+<details open>
+
 <summary>
 
 ### Functions
@@ -1469,7 +1503,47 @@ Executes a `SELECT` query and validates the first row against a given Pydantic m
 ---
 
 </details>
+
+<details open>
+
+<summary>
+
+### Service Classes
+
+</summary>
+
+#### `SimpleTableManager`
+
+_This class provides a convenient interface for interacting with a single database table. It standardizes CRUD operations and ensures consistent data validation and parsing. It is assumed that the primary key of the table is the "uuid" column._
+
+**Fields:**
+- `table_name: str` - The name of the database table managed by this class.
+- `allowed_fields_for_select: set[str]` - A set of column names that are permitted to be used in SELECT queries when filtering records. This prevents filtering by unauthorized or sensitive fields. Filtering by UUID is always allowed.
+- `model_in_db: Type[DBModel]` - A Pydantic model representing the exact structure of a row stored in the database.
+- `model: Type[MainModel]` - A Pydantic model representing the format in which records are returned from this class.
+- `model_creation_args: Type[CreationModel]` - A Pydantic model defining which fields are allowed or required when creating a new record.
+- `transform_record: Callable[[DBModel], MainModel]` - A function that converts a database model (`model_in_db``) into the output model (`model``). Used for mapping DB structure into the final representation.
+
+**Methods:**
+- `get_record_by_field(field_name: str, value: str) -> Optional[MainModel]`<br/>
+Retrieves the first database record where the specified column (`field_name`) matches the given value.
+The raw database result is validated using `model_in_db` and then converted to the output model type using the `transform_record` callback. 
+Raises the `InvalidFieldNameException` [<sub>(ref)&nbsp;</sub>](#invalidfieldnameexception) when the provided `field_name` is not allowed.
+- `get_record_by_uuid(uuid: UUID) -> Optional[MainModel]`<br/>
+A convenience method for retrieving a record by its `uuid`.
+- `get_all_records() -> dict[UUID, MainModel]`<br/>
+Retrieves all the records in the table, validated using `model_in_db` and then converted to the output model type using the `transform_record` callback.
+- `create_record(form: CreationModel)`<br/>
+Creates a new record in the table using the validated input data.
+- `remove_record(uuid: UUID)`<br/>
+Removes the record from the table. Raises the `RecordNotFoundException` [<sub>(ref)&nbsp;</sub>](#recordnotfoundexception) if the record with the provided `uuid`` does not exist.
+- `modify_record_field(uuid: UUID, field_name: str, new_value: any)`
+Modifies the specified field in the record identified by the given `uuid`. Raises the `RecordNotFoundException` [<sub>(ref)&nbsp;</sub>](#recordnotfoundexception) if the record with the provided `uuid`` does not exist.
+
 </details>
+
+</details>
+
 <details open>
 
 <summary>
