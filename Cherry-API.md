@@ -1522,7 +1522,7 @@ _This class provides a convenient interface for interacting with a single databa
 - `model_in_db: Type[DBModel]` - A Pydantic model representing the exact structure of a row stored in the database.
 - `model: Type[MainModel]` - A Pydantic model representing the format in which records are returned from this class.
 - `model_creation_args: Type[CreationModel]` - A Pydantic model defining which fields are allowed or required when creating a new record.
-- `transform_record: Callable[[DBModel], MainModel]` - A function that converts a database model (`model_in_db``) into the output model (`model``). Used for mapping DB structure into the final representation.
+- `transform_record: Callable[[DBModel], MainModel]` - A function that converts a database model (`model_in_db`) into the output model (`model`). Used for mapping DB structure into the final representation.
 
 **Methods:**
 - `get_record_by_field(field_name: str, value: str) -> Optional[MainModel]`<br/>
