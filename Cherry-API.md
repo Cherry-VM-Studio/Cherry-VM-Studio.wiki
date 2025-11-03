@@ -1517,7 +1517,7 @@ Executes a `SELECT` query and validates the first row against a given Pydantic m
 _This class provides a convenient interface for interacting with a single database table. It standardizes CRUD operations and ensures consistent data validation and parsing. It is assumed that the primary key of the table is the "uuid" column._
 
 **Fields:**
-- `table_name: str` - The name of the database table managed by this class.
+- `table_name: str` - The name of the database table managed by the current class instance.
 - `allowed_fields_for_select: set[str]` - A set of column names that are permitted to be used in SELECT queries when filtering records. This prevents filtering by unauthorized or sensitive fields. Filtering by UUID is always allowed.
 - `model_in_db: Type[DBModel]` - A Pydantic model representing the exact structure of a row stored in the database.
 - `model: Type[MainModel]` - A Pydantic model representing the format in which records are returned from this class.
