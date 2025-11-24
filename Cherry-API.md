@@ -1529,10 +1529,16 @@ _This class provides a convenient interface for interacting with a single databa
 Retrieves the first database record where the specified column (`field_name`) matches the given value.
 The raw database result is validated using `model_in_db` and then converted to the output model type using the `transform_record` callback. 
 Raises the `InvalidFieldNameException` [<sub>(ref)&nbsp;</sub>](#invalidfieldnameexception) when the provided `field_name` is not allowed.
+- `get_records_by_field(fields: dict[str, str]) -> Optional[MainModel]`<br/>
+Retrieves the first database record where the specified columns (`fields`) match the given values.
+The raw database result is validated using `model_in_db` and then converted to the output model type using the `transform_record` callback. 
+Raises the `InvalidFieldNameException` [<sub>(ref)&nbsp;</sub>](#invalidfieldnameexception) when the provided `field_name` is not allowed
 - `get_record_by_uuid(uuid: UUID) -> Optional[MainModel]`<br/>
 A convenience method for retrieving a record by its `uuid`.
 - `get_all_records() -> dict[UUID, MainModel]`<br/>
 Retrieves all the records in the table, validated using `model_in_db` and then converted to the output model type using the `transform_record` callback.
+- `get_all_records_matching() -> dict[UUID, MainModel]`<br/>
+Retrieves all the records where the specified column (`field_name`) matches the given value, validated using `model_in_db` and then converted to the output model type using the `transform_record` callback.
 - `create_record(form: CreationModel)`<br/>
 Creates a new record in the table using the validated input data.
 - `remove_record(uuid: UUID)`<br/>
