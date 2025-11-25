@@ -1693,7 +1693,7 @@ Retrieves clients assigned to a given machine.
 
 ---
 
-#### `get_user_machine_uuids`
+#### `get_owner_machine_uuids`
 
 Retrieves all machine UUIDs owned by a given administrator.
 
@@ -1702,19 +1702,6 @@ Retrieves all machine UUIDs owned by a given administrator.
 
 **Returns:**  
 - `list[UUID]` – List of machine UUIDs owned by the user.
-
----
-
-#### `check_machine_ownership`
-
-Checks whether a user is the owner of a specific machine.
-
-**Arguments:**  
-- `machine_uuid: UUID` – UUID of the machine.  
-- `user_uuid: UUID` – UUID of the user.
-
-**Returns:**  
-- `bool` – `True` if the user owns the machine, otherwise `False`.
 
 ---
 
